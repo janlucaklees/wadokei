@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from "svelte";
+	import {onMount} from "svelte";
 
 	import Wadokei from "./components/Wadokei.svelte";
 
@@ -15,7 +15,7 @@
 </script>
 
 <main>
-	<Wadokei {time} latitude={0} longitude={0} />
+	<Wadokei {time} latitude={0} longitude={0}/>
 </main>
 
 <style lang="scss">
