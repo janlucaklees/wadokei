@@ -1,9 +1,11 @@
 <script lang="ts">
-	import {onMount} from "svelte";
+	import { onMount } from 'svelte';
 
-	import Wadokei from "./components/Wadokei.svelte";
+	import Wadokei from './components/Wadokei.svelte';
 
 	let time = new Date();
+	let longitude = 0;
+	let latitude = 0;
 
 	onMount(() => {
 		const interval = setInterval(() => {
@@ -12,12 +14,20 @@
 
 		return () => clearInterval(interval);
 	});
+
+	function setLocation(): void {
+		navigator.geolocation.getCurrentPosition((position) => {
+			latitude = position.coords.latitude;
+			longitude = position.coords.longitude;
+		});
+	}
 </script>
 
 <main>
-	<Wadokei {time} latitude={0} longitude={0}/>
+	<Wadokei {time} {latitude} {longitude} />
 </main>
 
-<style lang="scss">
+<button on:click={setLocation}>set location</button>
 
+<style lang="scss">
 </style>
