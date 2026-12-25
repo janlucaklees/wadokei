@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Settings of this checkout, made by `mise run init` from .example.env
+.env

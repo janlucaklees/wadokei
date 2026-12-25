@@ -1,0 +1,117 @@
+# The one entry point for working on this repository: `mise tasks` lists
+# everything. The host needs only mise, lefthook, reuse, Docker and Nix:
+# - The formatters and the linters that only read files come from the Nix shell
+#   (flake.nix), through scripts/format.sh and scripts/lint.sh.
+# - Prettier (with its Svelte plugin), ESLint, svelte-check and Vite run code
+#   from node_modules, so they run in the Nix shell through scripts/isolated.sh,
+#   which shows them this checkout and nothing else of the machine.
+# - Installing packages, the development server, the preview and the timezone
+#   generator run in the devtools image (devtools/Dockerfile).
+
+[env]
+_.file = ".env"
+HOST_UID = "{{ exec(command='id -u') }}"
+HOST_GID = "{{ exec(command='id -g') }}"
+# Named after the image's contents, so that checkouts on different versions of
+# it never replace each other's image.
+DEVTOOLS_IMAGE = "wadokei-devtools:{{ exec(command='cat \"$(git rev-parse --show-toplevel)\"/devtools/* | sha256sum | cut -c1-12') }}"
+
+# ---------------------------------------------------------------- set-up
+
+[tasks.init]
+description = "Sets up this checkout from a fresh clone or a new worktree; safe to run again"
+depends = ["repo:init", "worktree:init"]
+run = ["mise run tools", "mise run deps"]
+
+[tasks."repo:init"]
+description = "Once per repository: git hooks and the network shared with the machine's Traefik"
+depends = ["hooks:install", "network:create"]
+
+[tasks."hooks:install"]
+description = "Installs the git hooks (and drops the hooks folder husky used to set)"
+run = "lefthook install --reset-hooks-path"
+
+[tasks."network:create"]
+description = "Creates the network shared with the machine's Traefik if it is missing"
+run = "docker network inspect traefik_network >/dev/null 2>&1 || docker network create traefik_network >/dev/null"
+
+[tasks."worktree:init"]
+description = "Once per checkout: its .env, with the checkout's name in BRANCH_NAME (BRANCH_NAME_OVERRIDE=<name> for a second clone on the same branch)"
+run = "bash scripts/worktree-init.sh"
+
+[tasks.tools]
+description = "Fetches the tools of the Nix shell (flake.nix) unless they are there already"
+run = "nix develop -c true"
+
+[tasks."devtools:build"]
+description = "Builds the devtools image unless this version of it exists already"
+run = "docker image inspect \"$DEVTOOLS_IMAGE\" >/dev/null 2>&1 || docker compose build app"
+
+[tasks.deps]
+description = "Installs the packages from bun.lock into node_modules"
+depends = ["devtools:build"]
+run = "docker compose run --rm -T tools bun install --frozen-lockfile"
+
+# ---------------------------------------------------------------- running
+
+[tasks.start]
+description = "Starts the development server with hot reloading, behind the machine's Traefik"
+depends = ["network:create", "devtools:build"]
+run = [
+  "docker compose up -d --wait app",
+  "echo \"http://${BRANCH_NAME}.${PROJECT_NAME}.localhost/wadokei/\"",
+]
+
+[tasks.stop]
+description = "Stops this checkout's development server and preview"
+run = "docker compose --profile preview down"
+
+[tasks.logs]
+description = "Follows the development server's log"
+run = "docker compose logs -f app"
+
+[tasks.build]
+description = "Builds the production site into dist/"
+run = "nix develop -c scripts/isolated.sh node_modules/.bin/vite build"
+
+[tasks.preview]
+description = "Serves the production build from dist/ behind the machine's Traefik"
+depends = ["network:create", "devtools:build", "build"]
+run = [
+  "docker compose --profile preview up -d --wait preview",
+  "echo \"http://preview.${BRANCH_NAME}.${PROJECT_NAME}.localhost/wadokei/\"",
+]
+
+[tasks."generate:timezones"]
+description = "Regenerates src/lib/timezoneCoordinates.ts from the zone tables of the devtools image"
+depends = ["devtools:build"]
+run = "docker compose run --rm -T tools bun scripts/generate-timezone-coordinates.ts /usr/share/zoneinfo/zone.tab /usr/share/zoneinfo/tzdata.zi"
+
+# ---------------------------------------------------------------- checks
+
+[tasks.format]
+description = "Formats the files it is given, each with its language's formatter (the commit hook passes the staged ones)"
+run = "nix develop -c scripts/format.sh"
+
+[tasks."format:check"]
+description = "Checks that every file in the repository is formatted"
+run = "nix develop -c scripts/format.sh --check"
+
+[tasks.lint]
+description = "Lints every language: scripts/lint.sh for the tools that only read files, then ESLint, isolated"
+run = [
+  "nix develop -c scripts/lint.sh",
+  "nix develop -c scripts/isolated.sh node_modules/.bin/eslint .",
+]
+
+[tasks.typecheck]
+description = "Type-checks the TypeScript and Svelte code"
+run = "nix develop -c scripts/isolated.sh node_modules/.bin/svelte-check --tsconfig ./tsconfig.json"
+
+[tasks.reuse]
+description = "Checks that every file carries its licence (REUSE)"
+run = "nix develop -c reuse lint"
+
+[tasks.check]
+description = "The light checks a pull request runs: format, lint, type check, REUSE, build"
+depends = ["format:check", "lint", "typecheck", "reuse", "build"]

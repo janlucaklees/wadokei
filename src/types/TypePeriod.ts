@@ -6,4 +6,4 @@ type Period = {
 	solarTime: string;
 };
 
-export default Period;
+export type { Period as default };

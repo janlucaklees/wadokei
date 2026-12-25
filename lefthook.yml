@@ -1,0 +1,41 @@
+# Runs in every checkout at once without trouble: each step works on this
+# checkout only, in the Nix shell or a throwaway container of its own compose
+# project.
+pre-commit:
+  piped: true
+  commands:
+    1_format:
+      glob: '*'
+      stage_fixed: true
+      run: mise run format {staged_files}
+    2_lint:
+      run: mise run lint
+    3_typecheck:
+      run: mise run typecheck
+    4_reuse:
+      run: mise run reuse
+    5_build:
+      run: mise run build
+
+commit-msg:
+  commands:
+    conventional-commit:
+      run: |
+        header=$(head -n1 "{1}")
+        case "$header" in Merge\ *) exit 0 ;; esac
+        if ! printf '%s\n' "$header" | grep -qE '^(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert)(\([^)]+\))?!?: .+'; then
+          echo "Refused: the first line is not a Conventional Commit."
+          echo "  Got:      $header"
+          echo "  Expected: <type>(<scope>)!: <text>, scope and ! optional"
+          echo "  Types:    feat fix chore docs style refactor perf test build ci revert"
+          exit 1
+        fi
+
+pre-push:
+  scripts:
+    # A script, not a command: lefthook skips a command with "no matching
+    # push files" when the branch is already pushed, the usual case when a
+    # tag is pushed. The refs being pushed arrive on stdin.
+    'check-pushed-tags.sh':
+      runner: bash
+      use_stdin: true
