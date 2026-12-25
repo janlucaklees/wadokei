@@ -56,7 +56,7 @@ run = "docker compose run --rm -T tools bun install --frozen-lockfile"
 
 [tasks.start]
 description = "Starts the development server with hot reloading, behind the machine's Traefik"
-depends = ["network:create", "devtools:build"]
+depends = ["network:create", "devtools:build", "i18n:compile"]
 run = [
   "docker compose up -d --wait app",
   "echo \"http://${BRANCH_NAME}.${PROJECT_NAME}.localhost/wadokei/\"",
@@ -72,6 +72,7 @@ run = "docker compose logs -f app"
 
 [tasks.build]
 description = "Builds the production site into dist/"
+depends = ["i18n:compile"]
 run = "nix develop -c scripts/isolated.sh node_modules/.bin/vite build"
 
 [tasks.preview]
@@ -97,8 +98,16 @@ run = "nix develop -c scripts/format.sh"
 description = "Checks that every file in the repository is formatted"
 run = "nix develop -c scripts/format.sh --check"
 
+[tasks."i18n:compile"]
+description = "Compiles messages/*.json into src/paraglide/; run it again after editing messages while the server runs"
+# Strategy: a language picked with the switcher (custom-choice, defined in
+# src/lib/i18n.ts) wins, then the browser's language list, then English. The
+# only place it is set.
+run = "nix develop -c scripts/isolated.sh node_modules/.bin/paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy custom-choice preferredLanguage baseLocale --silent"
+
 [tasks.lint]
 description = "Lints every language: scripts/lint.sh for the tools that only read files, then ESLint, isolated"
+depends = ["i18n:compile"]
 run = [
   "nix develop -c scripts/lint.sh",
   "nix develop -c scripts/isolated.sh node_modules/.bin/eslint .",
@@ -106,6 +115,7 @@ run = [
 
 [tasks.typecheck]
 description = "Type-checks the TypeScript and Svelte code"
+depends = ["i18n:compile"]
 run = "nix develop -c scripts/isolated.sh node_modules/.bin/svelte-check --tsconfig ./tsconfig.json"
 
 [tasks.reuse]

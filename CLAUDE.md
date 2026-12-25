@@ -9,6 +9,9 @@ backend. Live at <https://janlucaklees.github.io/wadokei/>.
   model, styling and fonts. Read it before changing `src/`.
 - `src/lib/timezoneCoordinates.ts` is generated
   (`mise run generate:timezones`); don't edit it by hand.
+- Texts live in `messages/{en,de,ja}.json` (Paraglide); never edit the
+  generated `src/paraglide/`. The article is `src/components/about/`, one
+  file per language.
 - `public/fonts/`: the self-hosted fonts. The page must not load anything
   from another host.
 - `docs/todos/`: open to-dos, one file each.
