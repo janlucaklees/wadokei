@@ -13,6 +13,7 @@ import {
 	type Locale,
 } from '../paraglide/runtime.js';
 import type { DayBoundary } from './dayBoundary';
+import type { Design, Theme } from './appearance';
 import { settings } from './settings';
 
 export { getLocale, locales, m, type Locale };
@@ -129,4 +130,19 @@ export const geolocationMessage: Record<GeolocationFailure, () => string> = {
 	denied: m.geolocation_denied,
 	timeout: m.geolocation_timeout,
 	unavailable: m.geolocation_unavailable,
+};
+
+export const designText: Record<
+	Design,
+	{ title: () => string; detail: () => string }
+> = {
+	makie: { title: m.design_makie_title, detail: m.design_makie_detail },
+	sumi: { title: m.design_sumi_title, detail: m.design_sumi_detail },
+	sora: { title: m.design_sora_title, detail: m.design_sora_detail },
+	classic: { title: m.design_classic_title, detail: m.design_classic_detail },
+};
+
+export const themeLabel: Record<Theme, () => string> = {
+	light: m.theme_light,
+	dark: m.theme_dark,
 };

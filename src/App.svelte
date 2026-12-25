@@ -2,9 +2,13 @@
 	import { onMount } from 'svelte';
 
 	import Wadokei from './components/Wadokei.svelte';
+	import Sumi from './components/designs/Sumi.svelte';
+	import Makie from './components/designs/Makie.svelte';
+	import Sora from './components/designs/Sora.svelte';
 	import LocationSettings from './components/LocationSettings.svelte';
 	import About from './components/About.svelte';
 	import LanguageSwitcher from './components/LanguageSwitcher.svelte';
+	import ThemeSwitcher from './components/ThemeSwitcher.svelte';
 
 	import {
 		deriveLocationFromTimeZone,
@@ -25,6 +29,18 @@
 	$: location = ($settings.location ?? timeZoneLocation) as ClockLocation;
 
 	let isSettingsOpen = false;
+
+	const faces = { makie: Makie, sumi: Sumi, sora: Sora } as const;
+
+	// The design and the theme set the page's colours through attributes on
+	// <html>, read by app.scss.
+	$: if (typeof document !== 'undefined') {
+		const root = document.documentElement;
+		if ($settings.design === 'classic') delete root.dataset.design;
+		else root.dataset.design = $settings.design;
+		if ($settings.theme) root.dataset.theme = $settings.theme;
+		else delete root.dataset.theme;
+	}
 
 	onMount(() => {
 		const interval = setInterval(() => {
@@ -49,14 +65,27 @@
 
 <main>
 	<section class="clock" aria-label={m.clockLabel()}>
-		<LanguageSwitcher />
+		<div class="clock__controls">
+			<ThemeSwitcher />
+			<LanguageSwitcher />
+		</div>
 		<div class="clock__face">
-			<Wadokei
-				{time}
-				latitude={location.latitude}
-				longitude={location.longitude}
-				dayBoundary={$settings.dayBoundary}
-			/>
+			{#if $settings.design !== 'classic'}
+				<svelte:component
+					this={faces[$settings.design]}
+					{time}
+					latitude={location.latitude}
+					longitude={location.longitude}
+					dayBoundary={$settings.dayBoundary}
+				/>
+			{:else}
+				<Wadokei
+					{time}
+					latitude={location.latitude}
+					longitude={location.longitude}
+					dayBoundary={$settings.dayBoundary}
+				/>
+			{/if}
 		</div>
 		<a class="clock__more" href="#about">{m.aboutLink()}</a>
 	</section>
@@ -98,6 +127,15 @@
 		height: 100vh;
 		height: 100svh;
 		padding: min(8vh, 8vw);
+
+		&__controls {
+			position: absolute;
+			top: 1rem;
+			right: 1rem;
+			z-index: 5;
+			display: flex;
+			gap: 0.5rem;
+		}
 
 		&__face {
 			width: min(100%, calc(100svh - 2 * min(8vh, 8vw)));

@@ -62,14 +62,14 @@
 				border-color: var(--font-color);
 				background-color: color-mix(
 					in srgb,
-					var(--period-day-bg-color) 45%,
+					var(--accent-color) 45%,
 					transparent
 				);
 			}
 
 			input {
 				margin-top: 0.3rem;
-				accent-color: var(--period-sunrise-bg-color);
+				accent-color: var(--accent-strong-color);
 			}
 		}
 

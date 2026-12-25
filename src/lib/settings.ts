@@ -6,6 +6,13 @@ import {
 	type DayBoundary,
 } from './dayBoundary';
 import { isLocale, type Locale } from '../paraglide/runtime.js';
+import {
+	DEFAULT_DESIGN,
+	isDesign,
+	isTheme,
+	type Design,
+	type Theme,
+} from './appearance';
 import { isValidCoordinates, type StoredLocation } from './location';
 
 export type Settings = {
@@ -13,6 +20,9 @@ export type Settings = {
 	// Set only by the language switcher; null follows the browser's language.
 	language: Locale | null;
 	dayBoundary: DayBoundary;
+	design: Design;
+	// null: follow the system's light or dark mode.
+	theme: Theme | null;
 };
 
 const STORAGE_KEY = 'wadokei:settings';
@@ -21,6 +31,8 @@ const defaultSettings: Settings = {
 	location: null,
 	language: null,
 	dayBoundary: DEFAULT_DAY_BOUNDARY,
+	design: DEFAULT_DESIGN,
+	theme: null,
 };
 
 function readStoredLocation(value: unknown): StoredLocation | null {
@@ -49,6 +61,8 @@ function loadSettings(): Settings {
 			dayBoundary: isDayBoundary(parsed.dayBoundary)
 				? parsed.dayBoundary
 				: DEFAULT_DAY_BOUNDARY,
+			design: isDesign(parsed.design) ? parsed.design : DEFAULT_DESIGN,
+			theme: isTheme(parsed.theme) ? parsed.theme : null,
 		};
 	} catch {
 		return defaultSettings;
