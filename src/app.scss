@@ -57,3 +57,66 @@ body {
 		--period-sunrise-bg-color: #fafbbd;
 	}
 }
+
+// Temporary: the colours of the design proposals (?design=1, 2, 3).
+:root[data-design='sumi'] {
+	--page-bg-color: #1b1c1f;
+	--label-bg-color: #1b1c1f;
+	--font-color: #e6e2d8;
+	--line-color: #8d8a83;
+	--sumi-wash: #000000;
+	--sumi-day-wash: #f3efe4;
+	--sumi-accent: #8fa9cf;
+}
+
+:root[data-design='makie'] {
+	--page-bg-color: #100b0a;
+	--label-bg-color: #100b0a;
+	--font-color: #e9dcc0;
+	--line-color: #a88a4e;
+	--makie-face: #1f1513;
+	--makie-gold: #cfa957;
+	--makie-red: #6f1f18;
+	--makie-ink: #e9dcc0;
+	--makie-pattern: #cfa957;
+	--makie-pattern-opacity: 0.45;
+}
+
+:root[data-design='sora'] {
+	--page-bg-color: #0c1322;
+	--label-bg-color: #0c1322;
+	--font-color: #e6ebf3;
+	--line-color: #56627a;
+}
+
+@media (prefers-color-scheme: light) {
+	:root[data-design='sumi'] {
+		--page-bg-color: #ecebe7;
+		--label-bg-color: #ecebe7;
+		--font-color: #232427;
+		--line-color: #7c7b77;
+		--sumi-wash: #2a2c33;
+		--sumi-day-wash: transparent;
+		--sumi-accent: #2d4d7c;
+	}
+
+	:root[data-design='makie'] {
+		--page-bg-color: #e4d6ae;
+		--label-bg-color: #e4d6ae;
+		--font-color: #221915;
+		--line-color: #5b4630;
+		--makie-face: #d2b673;
+		--makie-gold: #2a1d17;
+		--makie-red: #a33424;
+		--makie-ink: #221915;
+		--makie-pattern: #3b2a1e;
+		--makie-pattern-opacity: 0.22;
+	}
+
+	:root[data-design='sora'] {
+		--page-bg-color: #f2f4f7;
+		--label-bg-color: #f2f4f7;
+		--font-color: #1c2333;
+		--line-color: #9aa3b5;
+	}
+}

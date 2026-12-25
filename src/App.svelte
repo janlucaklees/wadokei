@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { set } from 'date-fns';
 
 	import Wadokei from './components/Wadokei.svelte';
+	import Sumi from './components/designs/Sumi.svelte';
+	import Makie from './components/designs/Makie.svelte';
+	import Sora from './components/designs/Sora.svelte';
 	import LocationSettings from './components/LocationSettings.svelte';
 	import About from './components/About.svelte';
 
@@ -25,13 +29,45 @@
 
 	let isSettingsOpen = false;
 
+	// Temporary: the design proposals, switched on with ?design=1, 2 or 3.
+	const designs = { '1': Sumi, '2': Makie, '3': Sora } as const;
+	const designNames = { '1': 'sumi', '2': 'makie', '3': 'sora' } as const;
+	const designParam =
+		typeof window === 'undefined'
+			? null
+			: new URLSearchParams(window.location.search).get('design');
+	const design =
+		designParam && designParam in designs
+			? (designParam as keyof typeof designs)
+			: null;
+	if (design && typeof document !== 'undefined') {
+		document.documentElement.dataset.design = designNames[design];
+	}
+
 	$: if (typeof document !== 'undefined') {
 		document.documentElement.lang = $language;
 	}
 
+	// Temporary, for comparing the proposals: ?at=HH:MM freezes the clock.
+	const frozenAt =
+		typeof window === 'undefined'
+			? null
+			: new URLSearchParams(window.location.search).get('at');
+	function now(): Date {
+		const match = frozenAt?.match(/^(\d{1,2}):(\d{2})$/);
+		if (!match) return new Date();
+		return set(new Date(), {
+			hours: Number(match[1]),
+			minutes: Number(match[2]),
+			seconds: 0,
+			milliseconds: 0,
+		});
+	}
+	time = now();
+
 	onMount(() => {
 		const interval = setInterval(() => {
-			time = new Date();
+			time = now();
 		}, 1000);
 
 		return () => clearInterval(interval);
@@ -53,12 +89,22 @@
 <main>
 	<section class="clock" aria-label={$t.clockLabel}>
 		<div class="clock__face">
-			<Wadokei
-				{time}
-				latitude={location.latitude}
-				longitude={location.longitude}
-				dayBoundary={$settings.dayBoundary}
-			/>
+			{#if design}
+				<svelte:component
+					this={designs[design]}
+					{time}
+					latitude={location.latitude}
+					longitude={location.longitude}
+					dayBoundary={$settings.dayBoundary}
+				/>
+			{:else}
+				<Wadokei
+					{time}
+					latitude={location.latitude}
+					longitude={location.longitude}
+					dayBoundary={$settings.dayBoundary}
+				/>
+			{/if}
 		</div>
 		<a class="clock__more" href="#about">{$t.aboutLink}</a>
 	</section>
