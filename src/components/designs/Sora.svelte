@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Proposal 3, "Sora": the sky itself. A ring coloured by where the sun
+	// The "Sora" face: the sky itself. A ring coloured by where the sun
 	// really stands at every moment of today, from night blue through dawn
 	// rose to day blue, with stars where it is dark. The sun or the moon
 	// rides on the ring as the hand.

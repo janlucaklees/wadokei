@@ -1,16 +1,107 @@
-:root {
+// Colours. Each clock face (data-design on <html>, none for the classic one)
+// has a dark and a light set. The light set applies when the visitor chose
+// it (data-theme="light") or when no choice is stored and the system is light.
+
+@mixin classic-dark {
 	--page-bg-color: #242424;
 	--label-bg-color: #242424;
-
 	--font-color: #fffffb;
-
 	--hand-color: #fcfaf2;
 	--line-color: #bdc0ba;
-
 	--period-day-bg-color: #0d5661;
 	--period-sunset-bg-color: #64363c;
 	--period-night-bg-color: #0f2540;
 	--period-sunrise-bg-color: #985f2a;
+	--accent-color: var(--period-day-bg-color);
+	--accent-strong-color: var(--period-sunrise-bg-color);
+}
+
+@mixin classic-light {
+	--page-bg-color: #ffffff;
+	--label-bg-color: #ffffff;
+	--font-color: #1c1c1c;
+	--line-color: #656765;
+	--hand-color: #434343;
+	--period-day-bg-color: #c9f6ff;
+	--period-sunset-bg-color: #ffadbc;
+	--period-night-bg-color: #546bab;
+	--period-sunrise-bg-color: #fafbbd;
+}
+
+@mixin makie-dark {
+	--page-bg-color: #100b0a;
+	--label-bg-color: #100b0a;
+	--font-color: #e9dcc0;
+	--line-color: #a88a4e;
+	--accent-color: #6f1f18;
+	--accent-strong-color: #cfa957;
+	--makie-face: #1f1513;
+	--makie-gold: #cfa957;
+	--makie-red: #6f1f18;
+	--makie-pattern: #cfa957;
+	--makie-pattern-opacity: 0.45;
+}
+
+@mixin makie-light {
+	--page-bg-color: #e4d6ae;
+	--label-bg-color: #e4d6ae;
+	--font-color: #221915;
+	--line-color: #5b4630;
+	--accent-color: #c9573f;
+	--accent-strong-color: #a33424;
+	--makie-face: #d2b673;
+	--makie-gold: #2a1d17;
+	--makie-red: #a33424;
+	--makie-pattern: #3b2a1e;
+	--makie-pattern-opacity: 0.22;
+}
+
+@mixin sumi-dark {
+	--page-bg-color: #1b1c1f;
+	--label-bg-color: #1b1c1f;
+	--font-color: #e6e2d8;
+	--line-color: #8d8a83;
+	--accent-color: #3d5478;
+	--accent-strong-color: #8fa9cf;
+	--sumi-wash: #000000;
+	--sumi-wash-strength: 0.7;
+	--sumi-day-wash: #f3efe4;
+	--sumi-accent: #8fa9cf;
+}
+
+@mixin sumi-light {
+	--page-bg-color: #ecebe7;
+	--label-bg-color: #ecebe7;
+	--font-color: #232427;
+	--line-color: #7c7b77;
+	--accent-color: #a9b9d3;
+	--accent-strong-color: #2d4d7c;
+	--sumi-wash: #1f2127;
+	--sumi-wash-strength: 0.5;
+	--sumi-day-wash: transparent;
+	--sumi-accent: #2d4d7c;
+}
+
+@mixin sora-dark {
+	--page-bg-color: #0c1322;
+	--label-bg-color: #0c1322;
+	--font-color: #e6ebf3;
+	--line-color: #56627a;
+	--accent-color: #3d5f8f;
+	--accent-strong-color: #f29a5c;
+}
+
+@mixin sora-light {
+	--page-bg-color: #f2f4f7;
+	--label-bg-color: #f2f4f7;
+	--font-color: #1c2333;
+	--line-color: #9aa3b5;
+	--accent-color: #9cc9e8;
+	--accent-strong-color: #d9774a;
+}
+
+:root {
+	@include classic-dark;
 
 	font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
 	font-size: 16px;
@@ -28,6 +119,56 @@
 	-webkit-text-size-adjust: 100%;
 }
 
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+	@include classic-light;
+
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) {
+		@include classic-light;
+	}
+}
+
+@each $design in makie, sumi, sora {
+	:root[data-design='#{$design}'] {
+		@if $design == makie {
+			@include makie-dark;
+		} @else if $design == sumi {
+			@include sumi-dark;
+		} @else {
+			@include sora-dark;
+		}
+	}
+
+	:root[data-design='#{$design}'][data-theme='light'] {
+		@if $design == makie {
+			@include makie-light;
+		} @else if $design == sumi {
+			@include sumi-light;
+		} @else {
+			@include sora-light;
+		}
+	}
+
+	@media (prefers-color-scheme: light) {
+		:root[data-design='#{$design}']:not([data-theme='dark']) {
+			@if $design == makie {
+				@include makie-light;
+			} @else if $design == sumi {
+				@include sumi-light;
+			} @else {
+				@include sora-light;
+			}
+		}
+	}
+}
+
 html {
 	scroll-behavior: smooth;
 }
@@ -39,84 +180,4 @@ body {
 
 #app {
 	text-align: center;
-}
-
-@media (prefers-color-scheme: light) {
-	:root {
-		--page-bg-color: #ffffff;
-		--label-bg-color: #ffffff;
-
-		--font-color: #1c1c1c;
-
-		--line-color: #656765;
-		--hand-color: #434343;
-
-		--period-day-bg-color: #c9f6ff;
-		--period-sunset-bg-color: #ffadbc;
-		--period-night-bg-color: #546bab;
-		--period-sunrise-bg-color: #fafbbd;
-	}
-}
-
-// Temporary: the colours of the design proposals (?design=1, 2, 3).
-:root[data-design='sumi'] {
-	--page-bg-color: #1b1c1f;
-	--label-bg-color: #1b1c1f;
-	--font-color: #e6e2d8;
-	--line-color: #8d8a83;
-	--sumi-wash: #000000;
-	--sumi-day-wash: #f3efe4;
-	--sumi-accent: #8fa9cf;
-}
-
-:root[data-design='makie'] {
-	--page-bg-color: #100b0a;
-	--label-bg-color: #100b0a;
-	--font-color: #e9dcc0;
-	--line-color: #a88a4e;
-	--makie-face: #1f1513;
-	--makie-gold: #cfa957;
-	--makie-red: #6f1f18;
-	--makie-ink: #e9dcc0;
-	--makie-pattern: #cfa957;
-	--makie-pattern-opacity: 0.45;
-}
-
-:root[data-design='sora'] {
-	--page-bg-color: #0c1322;
-	--label-bg-color: #0c1322;
-	--font-color: #e6ebf3;
-	--line-color: #56627a;
-}
-
-@media (prefers-color-scheme: light) {
-	:root[data-design='sumi'] {
-		--page-bg-color: #ecebe7;
-		--label-bg-color: #ecebe7;
-		--font-color: #232427;
-		--line-color: #7c7b77;
-		--sumi-wash: #2a2c33;
-		--sumi-day-wash: transparent;
-		--sumi-accent: #2d4d7c;
-	}
-
-	:root[data-design='makie'] {
-		--page-bg-color: #e4d6ae;
-		--label-bg-color: #e4d6ae;
-		--font-color: #221915;
-		--line-color: #5b4630;
-		--makie-face: #d2b673;
-		--makie-gold: #2a1d17;
-		--makie-red: #a33424;
-		--makie-ink: #221915;
-		--makie-pattern: #3b2a1e;
-		--makie-pattern-opacity: 0.22;
-	}
-
-	:root[data-design='sora'] {
-		--page-bg-color: #f2f4f7;
-		--label-bg-color: #f2f4f7;
-		--font-color: #1c2333;
-		--line-color: #9aa3b5;
-	}
 }

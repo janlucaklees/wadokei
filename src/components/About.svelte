@@ -91,7 +91,7 @@
 
 			.about__today {
 				padding: 0.75rem 1rem;
-				border-left: 3px solid var(--period-sunrise-bg-color);
+				border-left: 3px solid var(--accent-strong-color);
 				background-color: color-mix(
 					in srgb,
 					var(--line-color) 12%,

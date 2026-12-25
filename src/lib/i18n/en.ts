@@ -53,6 +53,30 @@ const en: Messages = {
 			'Your browser took too long to find your location. Please try again.',
 		unavailable: 'Your browser could not determine your location.',
 	},
+	clockFace: 'Clock face',
+	designs: {
+		makie: {
+			title: 'Lacquer',
+			detail: 'Gold on lacquer. The dial turns under a fixed pointer.',
+		},
+		sumi: {
+			title: 'Ink',
+			detail: 'Ink on paper. The night is a wash that deepens with the dark.',
+		},
+		sora: {
+			title: 'Sky',
+			detail: 'The colours of today’s sky at your location.',
+		},
+		classic: {
+			title: 'Classic',
+			detail: 'The first design, with coloured segments.',
+		},
+	},
+	theme: 'Light or dark',
+	themes: {
+		light: 'Light',
+		dark: 'Dark',
+	},
 	dayBoundaryLegend: 'Day and night begin at',
 	dayBoundaries: {
 		'sun-depression': {

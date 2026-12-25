@@ -20,10 +20,6 @@
 
 <style lang="scss">
 	.language-switcher {
-		position: absolute;
-		top: 1rem;
-		right: 1rem;
-		z-index: 5;
 		display: flex;
 		border: 1px solid var(--line-color);
 		border-radius: 999px;
@@ -50,7 +46,7 @@
 				opacity: 1;
 				background-color: color-mix(
 					in srgb,
-					var(--period-day-bg-color) 60%,
+					var(--accent-color) 60%,
 					transparent
 				);
 			}

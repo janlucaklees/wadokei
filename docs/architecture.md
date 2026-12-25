@@ -14,6 +14,8 @@ The core data flow: `App.svelte` holds the live clock tick and the location (see
 
 **Hand:** `Hand.svelte` draws the clock hand and center ornament in SVG, rotated by `dateToRadians(time) + π`. It also renders the current time as a text element in _Pinyon Script_ cursive.
 
+**Clock faces and themes:** the visitor picks one of four faces in the settings panel (stored as `design`, default `makie`): Makie, Sumi and Sora in `src/components/designs/`, sharing the period angles and path helpers in `src/lib/designs/face.ts`, and the classic `Wadokei.svelte` described below. A sun and moon switch at the top right stores `theme` (`light` or `dark`; none means follow the system). `App.svelte` mirrors both as `data-design` and `data-theme` on `<html>`, and `app.scss` picks each face's dark or light colour set from them.
+
 **Styling:** All colors are CSS custom properties defined in `app.scss`. Period background colors vary by solar phase (`--period-day-bg-color`, `--period-night-bg-color`, `--period-sunrise-bg-color`, `--period-sunset-bg-color`). The class applied to each period `<g>` is derived from `slugify(period.solarTime)`, which must match the SCSS selectors in `Period.svelte`.
 
-**Fonts:** Pinyon Script and Zen Antique Soft are self-hosted in `public/fonts/` (a copy of the Google Fonts stylesheet with its unicode-range slices, plus each font's OFL licence), linked from `index.html`. The page must not load anything from another host.
+**Fonts:** Pinyon Script, Zen Antique Soft and Yuji Boku (only the slices the Sumi face draws) are self-hosted in `public/fonts/` (a copy of the Google Fonts stylesheet with its unicode-range slices, plus each font's OFL licence), linked from `index.html`. The page must not load anything from another host.

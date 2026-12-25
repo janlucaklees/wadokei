@@ -1,8 +1,7 @@
 <script lang="ts">
-	// Proposal 1, "Sumi": ink on paper. No coloured wedges: the night is an
+	// The "Sumi" face: ink on paper. No coloured wedges: the night is an
 	// ink wash that deepens with the sun's depth below the horizon, the
 	// periods are parted by brush strokes, the bell strikes are dots.
-	import { onMount } from 'svelte';
 	import { format } from 'date-fns';
 
 	import { t } from '../../lib/i18n';
@@ -34,22 +33,19 @@
 	$: altitudes = getSunAltitudes(dayStart, latitude, longitude, WASH_STEPS);
 	$: handAngle = timeToAngle(time);
 
-	// Light mode paints a thinner wash, so the labels on it stay legible.
-	let washStrength = 0.55;
-	onMount(() => {
-		const query = window.matchMedia('(prefers-color-scheme: light)');
-		const update = (): void => {
-			washStrength = query.matches ? 0.32 : 0.55;
-		};
-		update();
-		query.addEventListener('change', update);
-		return () => query.removeEventListener('change', update);
-	});
-
 	// How much ink the wash carries at a given sun altitude: none in daylight,
-	// full once the sun is 18° down.
+	// full once the sun is 15° down.
 	function washOpacity(altitude: number): number {
-		return Math.min(1, Math.max(0, -altitude / 18)) ** 0.8;
+		return Math.min(1, Math.max(0, -altitude / 15)) ** 0.7;
+	}
+
+	function washSlice(index: number): string {
+		return annulus(
+			secondsToAngle((index / WASH_STEPS) * 86400),
+			secondsToAngle(((index + 1.6) / WASH_STEPS) * 86400),
+			WASH_INNER,
+			WASH_OUTER,
+		);
 	}
 
 	// In dark mode the day carries a faint pale wash instead.
@@ -127,49 +123,84 @@
 
 <svg class="sumi" viewBox="-1510 -1510 3020 3020" role="img">
 	<defs>
+		<!-- The wash: edges that bleed into the paper and a grain where the
+		     ink settled unevenly. -->
 		<filter id="sumi-bleed" x="-10%" y="-10%" width="120%" height="120%">
 			<feTurbulence
 				type="fractalNoise"
 				baseFrequency="0.012"
 				numOctaves="3"
 				seed="4"
+				result="warp"
 			/>
-			<feDisplacementMap in="SourceGraphic" scale="40" />
-			<feGaussianBlur stdDeviation="6" />
+			<feDisplacementMap
+				in="SourceGraphic"
+				in2="warp"
+				scale="70"
+				result="moved"
+			/>
+			<feGaussianBlur in="moved" stdDeviation="5" result="soft" />
+			<feTurbulence
+				type="fractalNoise"
+				baseFrequency="0.08"
+				numOctaves="2"
+				seed="9"
+				result="grain"
+			/>
+			<feColorMatrix
+				in="grain"
+				type="matrix"
+				values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.9 0 0 0 1.3"
+				result="grainAlpha"
+			/>
+			<feComposite in="soft" in2="grainAlpha" operator="in" />
+		</filter>
+		<!-- Brush lettering and strokes: ragged edges and a soft halo where
+		     the ink ran into the fibres. -->
+		<filter id="sumi-ink" x="-20%" y="-20%" width="140%" height="140%">
+			<feTurbulence
+				type="fractalNoise"
+				baseFrequency="0.06"
+				numOctaves="2"
+				seed="2"
+				result="noise"
+			/>
+			<feDisplacementMap
+				in="SourceGraphic"
+				in2="noise"
+				scale="8"
+				result="rough"
+			/>
+			<feGaussianBlur in="rough" stdDeviation="2.5" result="halo" />
+			<feComponentTransfer in="halo" result="faintHalo">
+				<feFuncA type="linear" slope="0.45" />
+			</feComponentTransfer>
+			<feMerge>
+				<feMergeNode in="faintHalo" />
+				<feMergeNode in="rough" />
+			</feMerge>
 		</filter>
 	</defs>
 
-	<g class="sumi__wash" filter="url(#sumi-bleed)">
+	<g class="sumi__day-wash" filter="url(#sumi-bleed)">
 		{#each altitudes as altitude, index (index)}
-			{@const opacity = washOpacity(altitude)}
 			{@const day = dayOpacity(altitude)}
 			{#if day > 0.01}
-				<path
-					class="sumi__day"
-					d={annulus(
-						secondsToAngle((index / WASH_STEPS) * 86400),
-						secondsToAngle(((index + 1.6) / WASH_STEPS) * 86400),
-						WASH_INNER,
-						WASH_OUTER,
-					)}
-					fill-opacity={day * 0.1}
-				/>
-			{/if}
-			{#if opacity > 0.01}
-				<path
-					d={annulus(
-						secondsToAngle((index / WASH_STEPS) * 86400),
-						secondsToAngle(((index + 1.6) / WASH_STEPS) * 86400),
-						WASH_INNER,
-						WASH_OUTER,
-					)}
-					fill-opacity={opacity * washStrength}
-				/>
+				<path d={washSlice(index)} fill-opacity={day * 0.1} />
 			{/if}
 		{/each}
 	</g>
 
-	<path class="sumi__enso" d={ensoPath} />
+	<g class="sumi__wash" filter="url(#sumi-bleed)">
+		{#each altitudes as altitude, index (index)}
+			{@const opacity = washOpacity(altitude)}
+			{#if opacity > 0.01}
+				<path d={washSlice(index)} fill-opacity={opacity} />
+			{/if}
+		{/each}
+	</g>
+
+	<path class="sumi__enso" d={ensoPath} filter="url(#sumi-ink)" />
 
 	{#each Array(24) as _, hour (hour)}
 		{@const angle = secondsToAngle(hour * 3600)}
@@ -191,6 +222,7 @@
 
 		<path
 			class="sumi__stroke"
+			filter="url(#sumi-ink)"
 			d={stroke(face.start, 560, 1170, boundary ? 26 : 14)}
 		/>
 
@@ -205,11 +237,15 @@
 			</textPath>
 		</text>
 
-		<text class="sumi__kanji" x={kx} y={ky}>{p.zodiacSymbol}</text>
+		<text class="sumi__kanji" x={kx} y={ky} filter="url(#sumi-ink)"
+			>{p.zodiacSymbol}</text
+		>
 		<text class="sumi__sign" x={sx} y={sy}>
 			{$t.zodiacSigns[p.zodiacSign as ZodiacSign]}
 		</text>
-		<text class="sumi__numeral" x={nx} y={ny}>{p.japaneseNumeral}</text>
+		<text class="sumi__numeral" x={nx} y={ny} filter="url(#sumi-ink)"
+			>{p.japaneseNumeral}</text
+		>
 		{#each strikeDots(strikes) as [ox, oy], index (index)}
 			<circle
 				class="sumi__strike"
@@ -242,11 +278,15 @@
 			dominant-baseline: central;
 		}
 
-		&__wash path {
-			fill: var(--sumi-wash);
+		&__wash {
+			opacity: var(--sumi-wash-strength);
+
+			path {
+				fill: var(--sumi-wash);
+			}
 		}
 
-		&__wash &__day {
+		&__day-wash path {
 			fill: var(--sumi-day-wash);
 		}
 
@@ -277,7 +317,8 @@
 		}
 
 		&__kanji {
-			font-size: 160px;
+			font-family: 'Yuji Boku', 'Zen Antique Soft', serif;
+			font-size: 175px;
 		}
 
 		&__sign {
@@ -287,7 +328,8 @@
 		}
 
 		&__numeral {
-			font-size: 70px;
+			font-family: 'Yuji Boku', 'Zen Antique Soft', serif;
+			font-size: 76px;
 			opacity: 0.85;
 		}
 

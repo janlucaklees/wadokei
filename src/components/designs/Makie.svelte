@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Proposal 2, "Makie": gold on lacquer, like the cases the real clocks
+	// The "Makie" face: gold on lacquer, like the cases the real clocks
 	// were kept in. The dial turns and a fixed pointer at the top reads it,
 	// as on many Edo-period clocks. Night wears a wave pattern, day a dust
 	// of gold, dawn and dusk red lacquer.

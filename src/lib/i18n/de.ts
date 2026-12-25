@@ -54,6 +54,32 @@ const de: Messages = {
 			'Dein Browser hat zu lange gebraucht, um deinen Standort zu finden. Bitte versuch es noch einmal.',
 		unavailable: 'Dein Browser konnte deinen Standort nicht bestimmen.',
 	},
+	clockFace: 'Zifferblatt',
+	designs: {
+		makie: {
+			title: 'Lack',
+			detail:
+				'Gold auf Lack. Das Zifferblatt dreht sich unter einem festen Zeiger.',
+		},
+		sumi: {
+			title: 'Tusche',
+			detail:
+				'Tusche auf Papier. Die Nacht ist eine Lavierung, die mit der Dunkelheit tiefer wird.',
+		},
+		sora: {
+			title: 'Himmel',
+			detail: 'Die Farben des heutigen Himmels an deinem Ort.',
+		},
+		classic: {
+			title: 'Klassisch',
+			detail: 'Der erste Entwurf, mit farbigen Feldern.',
+		},
+	},
+	theme: 'Hell oder dunkel',
+	themes: {
+		light: 'Hell',
+		dark: 'Dunkel',
+	},
 	dayBoundaryLegend: 'Tag und Nacht beginnen',
 	dayBoundaries: {
 		'sun-depression': {

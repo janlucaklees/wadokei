@@ -1,4 +1,5 @@
 import type { DayBoundary } from '../dayBoundary';
+import type { Design, Theme } from '../appearance';
 
 // A sentence with one highlighted value in the middle, e.g. a time zone.
 export type Framed = { before: string; after: string };
@@ -61,6 +62,10 @@ export type Messages = {
 	whatDoTheseMean: string;
 	privacy: string;
 	geolocation: Record<GeolocationFailure, string>;
+	clockFace: string;
+	designs: Record<Design, { title: string; detail: string }>;
+	theme: string;
+	themes: Record<Theme, string>;
 	dayBoundaryLegend: string;
 	dayBoundaries: Record<DayBoundary, { title: string; detail: string }>;
 	solarTimes: Record<SolarTimeKey, string>;

@@ -11,6 +11,7 @@
 	import { t } from '../lib/i18n';
 	import type { GeolocationFailure } from '../lib/i18n/messages';
 	import DayBoundaryPicker from './DayBoundaryPicker.svelte';
+	import DesignPicker from './DesignPicker.svelte';
 
 	export let location: ClockLocation;
 
@@ -82,6 +83,8 @@
 			on:click={() => dispatch('close')}>×</button
 		>
 	</header>
+
+	<DesignPicker />
 
 	<h3>{$t.location}</h3>
 	{#if location.source === 'timezone'}
@@ -249,7 +252,7 @@
 		&__primary {
 			width: 100%;
 			margin: 0.5rem 0;
-			background-color: var(--period-day-bg-color) !important;
+			background-color: var(--accent-color) !important;
 		}
 
 		&__form {

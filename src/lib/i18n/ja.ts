@@ -51,6 +51,30 @@ const ja: Messages = {
 		timeout: '現在地の取得に時間がかかりすぎました。もう一度お試しください。',
 		unavailable: 'ブラウザが現在地を特定できませんでした。',
 	},
+	clockFace: '文字盤',
+	designs: {
+		makie: {
+			title: '蒔絵',
+			detail: '漆に金。固定された針の下で文字盤が回ります。',
+		},
+		sumi: {
+			title: '墨',
+			detail: '紙に墨。夜は暗さとともに濃くなるぼかしで表します。',
+		},
+		sora: {
+			title: '空',
+			detail: 'あなたの場所の今日の空の色。',
+		},
+		classic: {
+			title: 'クラシック',
+			detail: '最初のデザイン。色分けされた区画。',
+		},
+	},
+	theme: 'ライトまたはダーク',
+	themes: {
+		light: 'ライト',
+		dark: 'ダーク',
+	},
 	dayBoundaryLegend: '昼と夜の境目',
 	dayBoundaries: {
 		'sun-depression': {
