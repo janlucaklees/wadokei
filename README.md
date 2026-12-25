@@ -15,7 +15,7 @@ What does it feel like to measure time the old Japanese way?
 Wadokei (和時計) is an animated clock that renders the traditional Japanese time system, where day and night are each divided into six unequal periods - their length shifting with the seasons, tied to sunrise and sunset at your location.
 
 The clock is a single-page web app: no backend, no account, no tracking.
-Point your browser at it, share your location, and watch the hand sweep through the day in a way it was measured in the Meiji era.
+Point your browser at it, share your location, and watch the hand sweep through the day the way it was measured in the Edo period.
 
 **[Open Wadokei →](https://janlucaklees.github.io/wadokei/)**
 
@@ -26,7 +26,7 @@ The clock face is divided into twelve periods: six for daytime (sunrise to sunse
 Each period is labeled with:
 
 - a **Chinese zodiac sign** (e.g. 午 · Horse marks noon)
-- a **Japanese numeral** (六 through 九, counting inward from the boundary)
+- a **Japanese numeral** (九 down to 四, starting over at noon and at midnight)
 - a **solar time name** (sunrise, morning, noon, afternoon, sunset, midnight, before dawn)
 
 A ring of 24 fixed modern hours is also visible on the face, so both time systems can be read side by side.
