@@ -18,16 +18,20 @@ import { settings } from './settings';
 export { getLocale, locales, m, type Locale };
 
 // Paraglide's own localStorage strategy would also store the locale it found
-// in the browser on the first visit, freezing it. This one only reads the
-// choice made with the switcher; the strategy list in mise.toml puts it first.
+// in the browser on the first visit, freezing it. This one only reads and
+// stores the choice made with the switcher; the strategy list in mise.toml
+// puts it first.
+let chosen: Locale | null = null;
+
 export function registerLocaleChoice(): void {
 	defineCustomClientStrategy('custom-choice', {
 		getLocale: () => get(settings).language ?? undefined,
-		// Paraglide reads the current locale before calling this, so the
-		// choice must be stored here: stored earlier, it sees no change and
-		// skips the reload.
+		// Paraglide also calls this when it settles the locale on page load;
+		// only a choice from the switcher is stored. It must be stored here,
+		// not before setLocale: Paraglide reads the current locale first and
+		// skips the reload when it already sees the new one.
 		setLocale: (locale) => {
-			if (isLocale(locale)) {
+			if (isLocale(locale) && locale === chosen) {
 				settings.update((current) => ({ ...current, language: locale }));
 			}
 		},
@@ -35,6 +39,7 @@ export function registerLocaleChoice(): void {
 }
 
 export function chooseLocale(locale: Locale): void {
+	chosen = locale;
 	// Stores the choice through the strategy above, then reloads the page.
 	void setLocale(locale);
 }
