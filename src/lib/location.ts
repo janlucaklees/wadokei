@@ -9,9 +9,15 @@ export type ClockLocation =
 	| ({ source: 'browser' } & Coordinates)
 	| ({ source: 'manual' } & Coordinates);
 
-export type StoredLocation = Extract<ClockLocation, { source: 'browser' | 'manual' }>;
+export type StoredLocation = Extract<
+	ClockLocation,
+	{ source: 'browser' | 'manual' }
+>;
 
-export function isValidCoordinates(latitude: number, longitude: number): boolean {
+export function isValidCoordinates(
+	latitude: number,
+	longitude: number,
+): boolean {
 	return (
 		Number.isFinite(latitude) &&
 		Number.isFinite(longitude) &&
@@ -29,10 +35,18 @@ export function getBrowserTimeZone(): string {
 // Zones without a city (UTC, Etc/GMT+3, …) only tell us the offset. The
 // longitude follows from it (15° per hour); the latitude is unknown, so the
 // equator stands in for it.
-export function deriveLocationFromTimeZone(timeZone: string, now: Date): ClockLocation {
+export function deriveLocationFromTimeZone(
+	timeZone: string,
+	now: Date,
+): ClockLocation {
 	const city = timezoneCoordinates[timeZone];
 	if (city) {
-		return { source: 'timezone', timeZone, latitude: city[0], longitude: city[1] };
+		return {
+			source: 'timezone',
+			timeZone,
+			latitude: city[0],
+			longitude: city[1],
+		};
 	}
 
 	const longitude = Math.max(-180, Math.min(180, -now.getTimezoneOffset() / 4));
@@ -48,9 +62,12 @@ export function requestBrowserCoordinates(): Promise<Coordinates> {
 
 		navigator.geolocation.getCurrentPosition(
 			(position) =>
-				resolve({ latitude: position.coords.latitude, longitude: position.coords.longitude }),
+				resolve({
+					latitude: position.coords.latitude,
+					longitude: position.coords.longitude,
+				}),
 			(error) => reject(new Error(describeGeolocationError(error))),
-			{ enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 }
+			{ enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 },
 		);
 	});
 }

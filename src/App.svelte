@@ -8,17 +8,21 @@
 		deriveLocationFromTimeZone,
 		getBrowserTimeZone,
 		type ClockLocation,
-		type StoredLocation
+		type StoredLocation,
 	} from './lib/location';
 	import { settings } from './lib/settings';
 
 	let time = new Date();
 
-	const timeZoneLocation = deriveLocationFromTimeZone(getBrowserTimeZone(), time);
+	const timeZoneLocation = deriveLocationFromTimeZone(
+		getBrowserTimeZone(),
+		time,
+	);
 
 	$: location = ($settings.location ?? timeZoneLocation) as ClockLocation;
 
-	let isSettingsOpen = $settings.location === null && !$settings.isTimeZoneNoticeDismissed;
+	let isSettingsOpen =
+		$settings.location === null && !$settings.isTimeZoneNoticeDismissed;
 
 	onMount(() => {
 		const interval = setInterval(() => {
@@ -38,7 +42,10 @@
 
 	function handleCloseSettings(): void {
 		isSettingsOpen = false;
-		settings.update((current) => ({ ...current, isTimeZoneNoticeDismissed: true }));
+		settings.update((current) => ({
+			...current,
+			isTimeZoneNoticeDismissed: true,
+		}));
 	}
 </script>
 

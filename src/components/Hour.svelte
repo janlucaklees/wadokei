@@ -24,7 +24,12 @@
 	<HLine id="time" stroke="transparent" {angle} radius={radius + 250} />
 
 	<text style="transform: rotate({-halfAngle}rad)" class="zodiac__sign">
-		<textPath startOffset="50%" text-anchor="middle" alignment-baseline="middle" xlink:href="#time">
+		<textPath
+			startOffset="50%"
+			text-anchor="middle"
+			alignment-baseline="middle"
+			xlink:href="#time"
+		>
 			{hour}:00
 		</textPath>
 	</text>

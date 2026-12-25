@@ -6,7 +6,7 @@ import getStartOfDay from './getStartOfDay';
 export default function getTimedPeriods(
 	periods: Array<Period>,
 	start: Date,
-	end: Date
+	end: Date,
 ): Array<TimedPeriod> {
 	// Calculate how long one period is in seconds.
 	const durationInSeconds = differenceInSeconds(end, start) / 6;
@@ -21,7 +21,7 @@ export default function getTimedPeriods(
 			({
 				start: startInSeconds + durationInSeconds * index,
 				duration: durationInSeconds,
-				period: period
-			}) as TimedPeriod
+				period: period,
+			}) as TimedPeriod,
 	);
 }

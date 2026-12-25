@@ -1,7 +1,7 @@
 export default function generateRadiusSegment(
 	angle: number,
 	radius1: number,
-	radius2: number
+	radius2: number,
 ): string {
 	const x1 = Math.sin(angle) * radius1;
 	const y1 = Math.cos(angle) * radius1;

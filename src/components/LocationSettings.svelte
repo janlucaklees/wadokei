@@ -5,7 +5,7 @@
 		isValidCoordinates,
 		requestBrowserCoordinates,
 		type ClockLocation,
-		type StoredLocation
+		type StoredLocation,
 	} from '../lib/location';
 
 	export let location: ClockLocation;
@@ -47,7 +47,10 @@
 	function handleSaveManualCoordinates(): void {
 		const latitude = Number(String(latitudeInput).replace(',', '.'));
 		const longitude = Number(String(longitudeInput).replace(',', '.'));
-		if (String(latitudeInput).trim() === '' || String(longitudeInput).trim() === '') {
+		if (
+			String(latitudeInput).trim() === '' ||
+			String(longitudeInput).trim() === ''
+		) {
 			manualError = 'Please enter both latitude and longitude.';
 			return;
 		}
@@ -77,27 +80,35 @@
 	{#if location.source === 'timezone'}
 		{#if hasCity}
 			<p>
-				The clock currently uses an approximate location based on your time zone,
-				<strong>{location.timeZone}</strong>. Sunrise and sunset, and with them the length of each
-				hour, may be off by several minutes.
+				The clock currently uses an approximate location based on your time
+				zone,
+				<strong>{location.timeZone}</strong>. Sunrise and sunset, and with them
+				the length of each hour, may be off by several minutes.
 			</p>
 		{:else}
 			<p>
-				Your time zone, <strong>{location.timeZone}</strong>, does not tell where you are, so the
-				clock assumes a place on the equator. The hours may be off considerably.
+				Your time zone, <strong>{location.timeZone}</strong>, does not tell
+				where you are, so the clock assumes a place on the equator. The hours
+				may be off considerably.
 			</p>
 		{/if}
 		<p>For an exact clock, share your location or enter your coordinates.</p>
 	{:else if location.source === 'browser'}
 		<p>
 			The clock uses the location your browser shared:
-			<strong>{formatCoordinate(location.latitude)}, {formatCoordinate(location.longitude)}</strong
+			<strong
+				>{formatCoordinate(location.latitude)}, {formatCoordinate(
+					location.longitude,
+				)}</strong
 			>.
 		</p>
 	{:else}
 		<p>
 			The clock uses the coordinates you entered:
-			<strong>{formatCoordinate(location.latitude)}, {formatCoordinate(location.longitude)}</strong
+			<strong
+				>{formatCoordinate(location.latitude)}, {formatCoordinate(
+					location.longitude,
+				)}</strong
 			>.
 		</p>
 	{/if}
@@ -118,7 +129,10 @@
 		<p class="location-settings__error" role="alert">{browserError}</p>
 	{/if}
 
-	<form class="location-settings__form" on:submit|preventDefault={handleSaveManualCoordinates}>
+	<form
+		class="location-settings__form"
+		on:submit|preventDefault={handleSaveManualCoordinates}
+	>
 		<fieldset>
 			<legend>Or enter coordinates (decimal degrees)</legend>
 			<label>
@@ -149,7 +163,11 @@
 	</form>
 
 	{#if location.source !== 'timezone'}
-		<button class="location-settings__link" type="button" on:click={() => dispatch('reset')}>
+		<button
+			class="location-settings__link"
+			type="button"
+			on:click={() => dispatch('reset')}
+		>
 			Forget my location and use the time zone again
 		</button>
 	{/if}

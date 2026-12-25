@@ -11,7 +11,7 @@ const STORAGE_KEY = 'wadokei:settings';
 
 const defaultSettings: Settings = {
 	location: null,
-	isTimeZoneNoticeDismissed: false
+	isTimeZoneNoticeDismissed: false,
 };
 
 function readStoredLocation(value: unknown): StoredLocation | null {
@@ -19,7 +19,8 @@ function readStoredLocation(value: unknown): StoredLocation | null {
 
 	const { source, latitude, longitude } = value as Record<string, unknown>;
 	if (source !== 'browser' && source !== 'manual') return null;
-	if (typeof latitude !== 'number' || typeof longitude !== 'number') return null;
+	if (typeof latitude !== 'number' || typeof longitude !== 'number')
+		return null;
 	if (!isValidCoordinates(latitude, longitude)) return null;
 
 	return { source, latitude, longitude };
@@ -35,7 +36,7 @@ function loadSettings(): Settings {
 		const parsed = JSON.parse(raw) as Record<string, unknown>;
 		return {
 			location: readStoredLocation(parsed.location),
-			isTimeZoneNoticeDismissed: parsed.isTimeZoneNoticeDismissed === true
+			isTimeZoneNoticeDismissed: parsed.isTimeZoneNoticeDismissed === true,
 		};
 	} catch {
 		return defaultSettings;

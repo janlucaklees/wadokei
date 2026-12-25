@@ -16,7 +16,11 @@
 
 <g class="solar-time">
 	<defs>
-		<path {id} fill="transparent" d={`M ${generateCircleSectionPath(angle, radius * 0.96)}`}>
+		<path
+			{id}
+			fill="transparent"
+			d={`M ${generateCircleSectionPath(angle, radius * 0.96)}`}
+		>
 		</path>
 	</defs>
 

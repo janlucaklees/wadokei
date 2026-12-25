@@ -5,6 +5,6 @@ export default function getStartOfDay(date: Date): Date {
 		hours: 0,
 		minutes: 0,
 		seconds: 0,
-		milliseconds: 0
+		milliseconds: 0,
 	});
 }
