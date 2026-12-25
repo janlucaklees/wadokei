@@ -31,4 +31,6 @@ The core data flow: `App.svelte` holds the live clock tick and the location (see
 
 **Styling:** All colors are CSS custom properties defined in `app.scss`. Period background colors vary by solar phase (`--period-day-bg-color`, `--period-night-bg-color`, `--period-sunrise-bg-color`, `--period-sunset-bg-color`). The class applied to each period `<g>` is derived from `slugify(period.solarTime)`, which must match the SCSS selectors in `Period.svelte`.
 
+**Fonts:** Pinyon Script and Zen Antique Soft are self-hosted in `public/fonts/` (a copy of the Google Fonts stylesheet with its unicode-range slices, plus each font's OFL licence), linked from `index.html`. The page must not load anything from another host.
+
 **Build output:** `vite build` writes to `./docs/` (not the default `dist/`) so GitHub Pages can serve it directly from the `docs/` folder on `master`.
