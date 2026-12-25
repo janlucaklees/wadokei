@@ -1,0 +1,59 @@
+import { writable, type Writable } from 'svelte/store';
+
+import { isValidCoordinates, type StoredLocation } from './location';
+
+export type Settings = {
+	location: StoredLocation | null;
+	isTimeZoneNoticeDismissed: boolean;
+};
+
+const STORAGE_KEY = 'wadokei:settings';
+
+const defaultSettings: Settings = {
+	location: null,
+	isTimeZoneNoticeDismissed: false
+};
+
+function readStoredLocation(value: unknown): StoredLocation | null {
+	if (typeof value !== 'object' || value === null) return null;
+
+	const { source, latitude, longitude } = value as Record<string, unknown>;
+	if (source !== 'browser' && source !== 'manual') return null;
+	if (typeof latitude !== 'number' || typeof longitude !== 'number') return null;
+	if (!isValidCoordinates(latitude, longitude)) return null;
+
+	return { source, latitude, longitude };
+}
+
+// Anything unreadable in storage (an older format, a hand edit) falls back to
+// the defaults instead of breaking the clock.
+function loadSettings(): Settings {
+	try {
+		const raw = localStorage.getItem(STORAGE_KEY);
+		if (!raw) return defaultSettings;
+
+		const parsed = JSON.parse(raw) as Record<string, unknown>;
+		return {
+			location: readStoredLocation(parsed.location),
+			isTimeZoneNoticeDismissed: parsed.isTimeZoneNoticeDismissed === true
+		};
+	} catch {
+		return defaultSettings;
+	}
+}
+
+function saveSettings(settings: Settings): void {
+	try {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+	} catch {
+		// Storage can be full or blocked (private mode); the clock keeps working for this visit.
+	}
+}
+
+function createSettingsStore(): Writable<Settings> {
+	const store = writable<Settings>(loadSettings());
+	store.subscribe(saveSettings);
+	return store;
+}
+
+export const settings = createSettingsStore();

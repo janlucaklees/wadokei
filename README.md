@@ -31,7 +31,7 @@ Each period is labeled with:
 
 A ring of 24 fixed modern hours is also visible on the face, so both time systems can be read side by side.
 
-Granting location access lets the clock calculate precise local sunrise and sunset times, keeping the periods accurate for your latitude and the time of year.
+Out of the box, the clock estimates your location from your time zone, which can put the periods several minutes off. For precise local sunrise and sunset times, share your location with the browser or enter your coordinates by hand. Your choice is stored only in your browser and never sent anywhere.
 
 ## Donations
 
