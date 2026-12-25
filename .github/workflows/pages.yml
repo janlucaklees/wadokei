@@ -1,0 +1,50 @@
+name: Pages
+
+# Builds the site from stable and deploys it to GitHub Pages. Started by CI
+# once stable has moved (see ci.yml), or by hand.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: stable
+          persist-credentials: false
+      # Node and the isolation come from flake.nix.
+      - uses: cachix/install-nix-action@v32
+      - uses: jdx/mise-action@v5
+      - run: cp .example.env .env
+      - run: mise run deps
+      - run: mise run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    # One deploy at a time; a later one waits instead of being cancelled.
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5
