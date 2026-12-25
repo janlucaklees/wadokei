@@ -30,10 +30,10 @@
 <p>
 	Not at sunrise. Ake-mutsu was struck in the dawn, while the sun was still
 	below the horizon, and kure-mutsu in the dusk, after the sun had set. One
-	account gives a rule of thumb: it is day as soon as you can make out the lines
-	in the palm of your hand. Another describes dusk as the moment you can no
-	longer tell faces apart, roughly half an hour after sunset. Today this would
-	be called civil twilight.
+	account gives a rule of thumb: it is day as soon as you can make out the three
+	lines in the palm of your hand. Another describes dusk as the moment you can
+	no longer tell faces apart, roughly half an hour after sunset. Today this
+	would be called civil twilight.
 </p>
 <p>
 	The calendar makers needed something more exact, and their rule changed over

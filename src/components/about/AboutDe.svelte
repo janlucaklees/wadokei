@@ -31,10 +31,10 @@
 	Nicht bei Sonnenaufgang. Ake-mutsu schlug in der Morgendämmerung, solange die
 	Sonne noch unter dem Horizont stand, und kure-mutsu in der Abenddämmerung,
 	nachdem die Sonne untergegangen war. Eine Quelle nennt eine Faustregel: Es ist
-	Tag, sobald man die Linien in der Handfläche erkennen kann. Eine andere
+	Tag, sobald man die drei Linien in der Handfläche erkennen kann. Eine andere
 	beschreibt die Abenddämmerung als den Moment, in dem man Gesichter nicht mehr
-	unterscheiden kann, etwa eine halbe Stunde nach Sonnenuntergang. Heute würde
-	man das bürgerliche Dämmerung nennen.
+	unterscheiden kann, etwa eine halbe Stunde nach Sonnenuntergang. Heute spricht
+	man von bürgerlicher Dämmerung.
 </p>
 <p>
 	Die Kalendermacher brauchten etwas Genaueres, und ihre Regel änderte sich mit
@@ -64,9 +64,9 @@
 <p>
 	Der Wechsel war sinnvoll: Wie hell es ist, hängt davon ab, wie tief die Sonne
 	steht, nicht davon, wie lange sie schon untergegangen ist. Nach der neuen
-	Regel wuchs der Abstand um die Sonnenwenden auf etwa 3 koku (rund 40 bis 43
-	Minuten). Um die Tagundnachtgleiche sinkt die Sonne steil und erreicht diese
-	Tiefe schnell; um die Sonnenwenden, und je weiter man nach Norden kommt,
+	Regel wuchs der Abstand in der Zeit der Sonnenwenden auf etwa 3 koku (rund 40
+	bis 43 Minuten). Um die Tagundnachtgleiche sinkt die Sonne steil und erreicht
+	diese Tiefe schnell; um die Sonnenwenden, und je weiter man nach Norden kommt,
 	gleitet sie flach hinab und braucht viel länger.
 </p>
 

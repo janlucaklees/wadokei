@@ -61,7 +61,7 @@ const en: Messages = {
 		},
 		'fixed-offset': {
 			title: 'Dawn and dusk, 36 minutes before sunrise and after sunset',
-			detail: 'The older rule of the almanacs, before 1798.',
+			detail: 'The older rule of the almanacs, until 1798.',
 		},
 		'sunrise-sunset': {
 			title: 'Sunrise and sunset',

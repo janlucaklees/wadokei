@@ -64,7 +64,7 @@ const de: Messages = {
 		'fixed-offset': {
 			title:
 				'in der Morgen- und Abenddämmerung, 36 Minuten vor Sonnenaufgang und nach Sonnenuntergang',
-			detail: 'Die ältere Regel der Kalender, vor 1798.',
+			detail: 'Die ältere Regel der Kalender, bis 1798.',
 		},
 		'sunrise-sunset': {
 			title: 'bei Sonnenaufgang und Sonnenuntergang',

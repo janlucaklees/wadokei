@@ -59,7 +59,7 @@ const ja: Messages = {
 		},
 		'fixed-offset': {
 			title: '夜明けと日暮れ（日の出の36分前、日の入りの36分後）',
-			detail: '1798年より前の暦の、古い定め。',
+			detail: '1798年までの暦の古い定め。',
 		},
 		'sunrise-sunset': {
 			title: '日の出と日の入り',
