@@ -19,3 +19,5 @@ The core data flow: `App.svelte` holds the live clock tick and the location (see
 **Styling:** All colors are CSS custom properties defined in `app.scss`. Period background colors vary by solar phase (`--period-day-bg-color`, `--period-night-bg-color`, `--period-sunrise-bg-color`, `--period-sunset-bg-color`). The class applied to each period `<g>` is derived from `slugify(period.solarTime)`, which must match the SCSS selectors in `Period.svelte`.
 
 **Fonts:** Pinyon Script, Zen Antique Soft and Yuji Boku (only the slices the Sumi face draws) are self-hosted in `public/fonts/` (a copy of the Google Fonts stylesheet with its unicode-range slices, plus each font's OFL licence), linked from `index.html`. The page must not load anything from another host.
+
+**Icons:** `assets/icon.svg` is the one source for the favicons, touch icon and web app manifest in `public/`. `mise run generate:favicon` remakes them with RealFaviconGenerator's command-line tool from the settings in `assets/favicon-settings.json`; the tags in `index.html` are kept by hand (Vite adds the base path to them).

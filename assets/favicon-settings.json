@@ -1,0 +1,45 @@
+{
+	"path": "/wadokei/",
+	"icon": {
+		"desktop": {
+			"regularIconTransformation": {
+				"type": "none",
+				"backgroundColor": "#100b0a",
+				"backgroundRadius": 0,
+				"imageScale": 1,
+				"brightness": 1
+			},
+			"darkIconType": "none",
+			"darkIconTransformation": {
+				"type": "none",
+				"backgroundColor": "#100b0a",
+				"backgroundRadius": 0,
+				"imageScale": 1,
+				"brightness": 1
+			}
+		},
+		"touch": {
+			"transformation": {
+				"type": "background",
+				"backgroundColor": "#100b0a",
+				"backgroundRadius": 0,
+				"imageScale": 0.82,
+				"brightness": 1
+			},
+			"appTitle": "Wadokei"
+		},
+		"webAppManifest": {
+			"transformation": {
+				"type": "background",
+				"backgroundColor": "#100b0a",
+				"backgroundRadius": 0,
+				"imageScale": 0.75,
+				"brightness": 1
+			},
+			"name": "Wadokei",
+			"shortName": "Wadokei",
+			"backgroundColor": "#100b0a",
+			"themeColor": "#100b0a"
+		}
+	}
+}
