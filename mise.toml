@@ -88,6 +88,14 @@ description = "Regenerates src/lib/timezoneCoordinates.ts from the zone tables o
 depends = ["devtools:build"]
 run = "docker compose run --rm -T tools bun tools/generate-timezone-coordinates.ts /usr/share/zoneinfo/zone.tab /usr/share/zoneinfo/tzdata.zi"
 
+[tasks."generate:favicon"]
+description = "Regenerates the favicons, touch icons and web app manifest in public/ from assets/icon.svg (the tags in index.html are kept by hand)"
+depends = ["devtools:build"]
+run = [
+  "docker compose run --rm -T tools node_modules/.bin/realfavicon generate assets/icon.svg assets/favicon-settings.json /tmp/favicon-markups.json public",
+  "docker compose run --rm -T tools bun tools/complete-webmanifest.ts",
+]
+
 # ---------------------------------------------------------------- checks
 
 [tasks.format]
