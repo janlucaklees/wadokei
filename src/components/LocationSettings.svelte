@@ -7,6 +7,7 @@
 		type ClockLocation,
 		type StoredLocation,
 	} from '../lib/location';
+	import DayBoundaryPicker from './DayBoundaryPicker.svelte';
 
 	export let location: ClockLocation;
 
@@ -68,7 +69,7 @@
 
 <section class="location-settings" aria-labelledby="location-settings-title">
 	<header class="location-settings__header">
-		<h2 id="location-settings-title">Location</h2>
+		<h2 id="location-settings-title">Settings</h2>
 		<button
 			class="location-settings__close"
 			type="button"
@@ -77,6 +78,7 @@
 		>
 	</header>
 
+	<h3>Location</h3>
 	{#if location.source === 'timezone'}
 		{#if hasCity}
 			<p>
@@ -172,8 +174,13 @@
 		</button>
 	{/if}
 
+	<DayBoundaryPicker name="day-boundary-settings" />
+	<a class="location-settings__read" href="#day-boundary">What do these mean?</a
+	>
+
 	<p class="location-settings__privacy">
-		Your location is stored only in this browser and is never sent anywhere.
+		Your settings and location are stored only in this browser and are never
+		sent anywhere.
 	</p>
 </section>
 
@@ -204,6 +211,15 @@
 		h2 {
 			margin: 0;
 			font-size: 1.1rem;
+		}
+
+		h3 {
+			margin: 1rem 0 0.25rem;
+			font-size: 1rem;
+		}
+
+		&__read {
+			color: inherit;
 		}
 
 		p {

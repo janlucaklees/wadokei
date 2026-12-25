@@ -12,7 +12,7 @@ What does it feel like to measure time the old Japanese way?
 
 > Time flows differently when the day is measured by the sun.
 
-Wadokei (和時計) is an animated clock that renders the traditional Japanese time system, where day and night are each divided into six unequal periods - their length shifting with the seasons, tied to sunrise and sunset at your location.
+Wadokei (和時計) is an animated clock that renders the traditional Japanese time system, where day and night are each divided into six unequal periods - their length shifting with the seasons, tied to dawn and dusk at your location.
 
 The clock is a single-page web app: no backend, no account, no tracking.
 Point your browser at it, share your location, and watch the hand sweep through the day the way it was measured in the Edo period.
@@ -21,7 +21,7 @@ Point your browser at it, share your location, and watch the hand sweep through 
 
 ## How it works
 
-The clock face is divided into twelve periods: six for daytime (sunrise to sunset) and six for night (sunset to next sunrise). Unlike a modern clock, the length of each period changes throughout the year — summer days bring long daytime periods and short nights; winter reverses this.
+The clock face is divided into twelve periods: six for daytime (dawn to dusk) and six for night (dusk to the next dawn). As in Edo-period Japan, the day begins when the sun is 7.36° below the horizon; the settings can switch this to 36 minutes before sunrise or to sunrise itself, and the article below the clock explains why. Unlike a modern clock, the length of each period changes throughout the year — summer days bring long daytime periods and short nights; winter reverses this.
 
 Each period is labeled with:
 

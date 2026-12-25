@@ -3,6 +3,7 @@
 
 	import Wadokei from './components/Wadokei.svelte';
 	import LocationSettings from './components/LocationSettings.svelte';
+	import About from './components/About.svelte';
 
 	import {
 		deriveLocationFromTimeZone,
@@ -50,7 +51,19 @@
 </script>
 
 <main>
-	<Wadokei {time} latitude={location.latitude} longitude={location.longitude} />
+	<section class="clock" aria-label="Clock">
+		<div class="clock__face">
+			<Wadokei
+				{time}
+				latitude={location.latitude}
+				longitude={location.longitude}
+				dayBoundary={$settings.dayBoundary}
+			/>
+		</div>
+		<a class="clock__more" href="#about">About this clock ↓</a>
+	</section>
+
+	<About {time} latitude={location.latitude} longitude={location.longitude} />
 </main>
 
 {#if isSettingsOpen}
@@ -64,8 +77,8 @@
 	<button
 		class="location-button"
 		type="button"
-		aria-label="Location settings"
-		title="Location settings"
+		aria-label="Settings"
+		title="Settings"
 		on:click={() => (isSettingsOpen = true)}
 	>
 		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -81,6 +94,39 @@
 {/if}
 
 <style lang="scss">
+	.clock {
+		position: relative;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100vh;
+		height: 100svh;
+		padding: min(8vh, 8vw);
+
+		&__face {
+			width: min(100%, calc(100svh - 2 * min(8vh, 8vw)));
+			aspect-ratio: 1;
+		}
+
+		&__more {
+			position: absolute;
+			bottom: 1rem;
+			left: 50%;
+			transform: translateX(-50%);
+			color: inherit;
+			font-size: 0.9rem;
+			text-decoration: none;
+			opacity: 0.6;
+			transition: opacity 0.2s;
+
+			&:hover,
+			&:focus-visible {
+				opacity: 1;
+			}
+		}
+	}
+
 	.location-button {
 		position: fixed;
 		right: 1rem;

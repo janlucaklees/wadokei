@@ -28,22 +28,16 @@
 	-webkit-text-size-adjust: 100%;
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
 body {
 	margin: 0;
-	display: flex;
-	place-items: center;
 	min-width: 320px;
-	min-height: 100vh;
 }
 
 #app {
-	width: min(100vh, 100vw);
-	height: min(100vh, 100vw);
-
-	margin: 0 auto;
-	padding: min(8vh, 8vw);
-
-	box-sizing: border-box;
 	text-align: center;
 }
 

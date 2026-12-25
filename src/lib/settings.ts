@@ -1,10 +1,16 @@
 import { writable, type Writable } from 'svelte/store';
 
+import {
+	DEFAULT_DAY_BOUNDARY,
+	isDayBoundary,
+	type DayBoundary,
+} from './dayBoundary';
 import { isValidCoordinates, type StoredLocation } from './location';
 
 export type Settings = {
 	location: StoredLocation | null;
 	isTimeZoneNoticeDismissed: boolean;
+	dayBoundary: DayBoundary;
 };
 
 const STORAGE_KEY = 'wadokei:settings';
@@ -12,6 +18,7 @@ const STORAGE_KEY = 'wadokei:settings';
 const defaultSettings: Settings = {
 	location: null,
 	isTimeZoneNoticeDismissed: false,
+	dayBoundary: DEFAULT_DAY_BOUNDARY,
 };
 
 function readStoredLocation(value: unknown): StoredLocation | null {
@@ -37,6 +44,9 @@ function loadSettings(): Settings {
 		return {
 			location: readStoredLocation(parsed.location),
 			isTimeZoneNoticeDismissed: parsed.isTimeZoneNoticeDismissed === true,
+			dayBoundary: isDayBoundary(parsed.dayBoundary)
+				? parsed.dayBoundary
+				: DEFAULT_DAY_BOUNDARY,
 		};
 	} catch {
 		return defaultSettings;
