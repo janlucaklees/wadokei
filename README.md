@@ -35,13 +35,19 @@ Out of the box, the clock estimates your location from your time zone, which can
 
 ## Donations
 
-The most valuable contribution to this project is your time and ideas. Open source becomes meaningful through people participating in it.
+The most valuable contribution to this project is your time and ideas.
 
 If you would like to support the project financially, you can do so through the following options:
 
 - [PayPal](https://www.paypal.com/donate/?hosted_button_id=8DBMRF3D9GUFY)
 
 Thank you for using, sharing, contributing and/or supporting the project in whatever way makes sense to you.
+
+## License
+
+Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt).
+For commercial use, a separate licence is available on request: <email@janlucaklees.de>.
+The self-hosted fonts in `public/fonts/` keep their own licence, the [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
 
 ---
 

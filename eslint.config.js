@@ -12,7 +12,6 @@ const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
 export default ts.config(
 	includeIgnoreFile(gitignorePath),
-	{ ignores: ['docs/'] },
 	js.configs.recommended,
 	tseslint.configs.recommended,
 	...ts.configs.recommended,
@@ -21,28 +20,33 @@ export default ts.config(
 	...svelte.configs.prettier,
 	{
 		languageOptions: {
-			globals: { ...globals.browser, ...globals.node }
+			globals: { ...globals.browser, ...globals.node },
 		},
 		rules: {
 			'no-undef': 'off',
 			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{
-					argsIgnorePattern: '^_'
-				}
+					argsIgnorePattern: '^_',
+				},
 			],
 			'@typescript-eslint/explicit-function-return-type': [
 				'error',
 				{
-					allowExpressions: true
-				}
-			]
-		}
+					allowExpressions: true,
+				},
+			],
+		},
 	},
 	{
-		files: ['src/**/*.ts', 'src/**/*.svelte', 'src/**/*.svelte.ts', 'src/**/*.svelte.js'],
+		files: [
+			'src/**/*.ts',
+			'src/**/*.svelte',
+			'src/**/*.svelte.ts',
+			'src/**/*.svelte.js',
+		],
 		rules: {
-			'@typescript-eslint/no-floating-promises': 'error'
+			'@typescript-eslint/no-floating-promises': 'error',
 		},
 		ignores: ['eslint.config.js', 'svelte.config.js'],
 		languageOptions: {
@@ -50,8 +54,8 @@ export default ts.config(
 				projectService: true,
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser,
-				svelteConfig
-			}
-		}
-	}
+				svelteConfig,
+			},
+		},
+	},
 );

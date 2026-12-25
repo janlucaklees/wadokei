@@ -6,4 +6,4 @@ type TimedPeriod = {
 	period: Period;
 };
 
-export default TimedPeriod;
+export type { TimedPeriod as default };

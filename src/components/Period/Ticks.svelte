@@ -24,7 +24,11 @@
 	<VLine angle={halfAngle} {radius1} {radius2} />
 
 	{#each Array(amount) as _, index (index)}
-		<VLine angle={startAngle + distanceBetweenTicks * index} {radius1} {radius2} />
+		<VLine
+			angle={startAngle + distanceBetweenTicks * index}
+			{radius1}
+			{radius2}
+		/>
 	{/each}
 </g>
 

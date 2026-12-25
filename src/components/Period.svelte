@@ -40,9 +40,19 @@
 		{period.solarTime}
 	</SolarTime>
 
-	<Zodiac {angle} {radius} symbol={period.zodiacSymbol} sign={period.zodiacSign} />
+	<Zodiac
+		{angle}
+		{radius}
+		symbol={period.zodiacSymbol}
+		sign={period.zodiacSign}
+	/>
 
-	<Numeral {angle} {radius} numeral={period.japaneseNumeral} strikes={period.strikes} />
+	<Numeral
+		{angle}
+		{radius}
+		numeral={period.japaneseNumeral}
+		strikes={period.strikes}
+	/>
 </g>
 
 <style lang="scss">

@@ -1,0 +1,69 @@
+name: CI
+
+# A pull request gets the light checks. A push to master gets them too; when
+# they pass, stable moves to that commit and the site is built from stable
+# and deployed. The project has no tests yet, so there is no smoke job: the
+# first test brings it, and stable then waits for it as well.
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+# Runs on master queue and are never cancelled, or stable would stay behind.
+# A newer push to a pull request replaces the run of the older one.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || 'master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
+jobs:
+  # The ruleset on master requires this job by its name. It runs on every pull
+  # request, without a path filter and without an `if`: GitHub would wait
+  # forever for the first and count the second as passed.
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The formatters, linters, Node and the isolation come from flake.nix.
+      - uses: cachix/install-nix-action@v32
+      - uses: jdx/mise-action@v5
+      - run: cp .example.env .env
+      - run: mise run deps
+      - run: mise run format:check
+      - run: mise run lint
+      - run: mise run typecheck
+      - run: mise run reuse
+      - run: mise run build
+
+  promote:
+    if: github.event_name == 'push'
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Fast-forward stable to the tested commit
+        run: git push origin HEAD:refs/heads/stable
+
+  # Called from here rather than started by the push to stable: a push made
+  # with the workflow's own token starts no other workflow, and the Pages
+  # environment accepts deployments from runs on master only.
+  pages:
+    needs: promote
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

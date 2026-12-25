@@ -1,10 +1,70 @@
+# The local stack. Every checkout runs its own copy, side by side with the
+# others: no port is published on the host, and the machine's shared Traefik
+# routes http://<BRANCH_NAME>.<PROJECT_NAME>.localhost to this checkout's
+# development server. The compose project is named after the directory, so
+# each checkout has containers of its own.
+
+x-devtools: &devtools
+  image: ${DEVTOOLS_IMAGE:?run tasks through mise}
+  build: ./devtools
+  user: '${HOST_UID:?run tasks through mise}:${HOST_GID:?run tasks through mise}'
+  working_dir: /repo
+  volumes:
+    - ./:/repo
+  environment:
+    HOME: /tmp
+
 services:
-  frontend:
-    image: oven/bun:1-alpine
-    command: bun run dev
-    working_dir: /usr/src/app
-    user: '${UID}:${GID}'
-    ports:
-      - '5173:5173'
-    volumes:
-      - ./:/usr/src/app
+  app:
+    <<: *devtools
+    command: ['bun', 'run', 'dev']
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:5173/wadokei/
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=traefik_network'
+      - 'traefik.http.routers.app_${BRANCH_NAME}_${PROJECT_NAME}.rule=Host(`${BRANCH_NAME}.${PROJECT_NAME}.localhost`)'
+      - 'traefik.http.routers.app_${BRANCH_NAME}_${PROJECT_NAME}.entrypoints=web'
+      - 'traefik.http.services.app_${BRANCH_NAME}_${PROJECT_NAME}.loadbalancer.server.port=5173'
+    # The project's own network first, so that a service name never resolves
+    # to another checkout's container on the shared network.
+    networks:
+      default:
+        priority: 100
+      traefik_network:
+        priority: 10
+
+  preview:
+    <<: *devtools
+    profiles: ['preview']
+    command: ['bun', 'run', 'preview', '--port', '4173', '--strictPort']
+    healthcheck:
+      test: curl -fsS -o /dev/null http://127.0.0.1:4173/wadokei/
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=traefik_network'
+      - 'traefik.http.routers.preview_${BRANCH_NAME}_${PROJECT_NAME}.rule=Host(`preview.${BRANCH_NAME}.${PROJECT_NAME}.localhost`)'
+      - 'traefik.http.routers.preview_${BRANCH_NAME}_${PROJECT_NAME}.entrypoints=web'
+      - 'traefik.http.services.preview_${BRANCH_NAME}_${PROJECT_NAME}.loadbalancer.server.port=4173'
+    networks:
+      default:
+        priority: 100
+      traefik_network:
+        priority: 10
+
+  # Runs one command and is gone: package installs, the timezone generator.
+  tools:
+    <<: *devtools
+    profiles: ['tools']
+
+networks:
+  traefik_network:
+    external: true

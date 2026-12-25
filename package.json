@@ -6,12 +6,7 @@
 	"scripts": {
 		"dev": "vite --host 0.0.0.0 dev",
 		"build": "vite build",
-		"preview": "vite preview --host 0.0.0.0",
-		"prepare": "husky",
-		"check": "svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
-		"format": "prettier --write .",
-		"lint": "eslint ."
+		"preview": "vite preview --host 0.0.0.0"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^2.1.0",
@@ -24,8 +19,6 @@
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.19.0",
 		"globals": "^17.6.0",
-		"husky": "^9.1.7",
-		"lint-staged": "^17.0.6",
 		"prettier": "^3.8.3",
 		"prettier-plugin-svelte": "^4.1.0",
 		"sass": "^1.56.1",

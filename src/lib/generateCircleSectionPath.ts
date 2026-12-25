@@ -1,7 +1,7 @@
 export default function generateCircleSectionPath(
 	angle: number,
 	radius: number,
-	reversed: boolean = false
+	reversed: boolean = false,
 ): string {
 	const halfAngle = angle / 2;
 	const x = Math.sin(halfAngle) * radius;
