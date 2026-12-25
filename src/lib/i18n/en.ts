@@ -57,7 +57,7 @@ const en: Messages = {
 	dayBoundaries: {
 		'sun-depression': {
 			title: 'Dawn and dusk, sun 7.36° below the horizon',
-			detail: 'The official rule from 1798 to 1871. Recommended.',
+			detail: 'The official rule from 1798 until 1872. Recommended.',
 		},
 		'fixed-offset': {
 			title: 'Dawn and dusk, 36 minutes before sunrise and after sunset',
@@ -65,7 +65,8 @@ const en: Messages = {
 		},
 		'sunrise-sunset': {
 			title: 'Sunrise and sunset',
-			detail: 'A modern simplification, not what the Edo clocks did.',
+			detail:
+				'Possibly the practice of the early Edo period, but not the rule of the 18th and 19th centuries.',
 		},
 	},
 	solarTimes: {

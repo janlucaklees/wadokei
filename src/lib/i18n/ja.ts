@@ -31,7 +31,7 @@ const ja: Messages = {
 	locating: '現在地を取得中…',
 	useMyLocation: '現在地を使う',
 	updateMyLocation: '現在地を更新する',
-	enterCoordinates: 'または座標を入力（10進数の度）',
+	enterCoordinates: 'または座標を入力（十進法の度）',
 	latitude: '緯度',
 	longitude: '経度',
 	latitudeExample: '例：35.6895',
@@ -39,7 +39,7 @@ const ja: Messages = {
 	saveCoordinates: '座標を保存',
 	bothCoordinatesNeeded: '緯度と経度の両方を入力してください。',
 	coordinatesOutOfRange:
-		'緯度は-90から90、経度は-180から180の範囲で入力してください（10進数の度）。',
+		'緯度は-90から90、経度は-180から180の範囲で入力してください（十進法の度）。',
 	forgetLocation: '現在地を削除して、タイムゾーンに戻す',
 	whatDoTheseMean: 'これはどういう意味？',
 	privacy:
@@ -55,7 +55,7 @@ const ja: Messages = {
 	dayBoundaries: {
 		'sun-depression': {
 			title: '夜明けと日暮れ（太陽が地平線下7.36°）',
-			detail: '1798年から1871年までの公式の定め。おすすめ。',
+			detail: '1798年から1872年までの公式の定め。おすすめ。',
 		},
 		'fixed-offset': {
 			title: '夜明けと日暮れ（日の出の36分前、日の入りの36分後）',
@@ -63,13 +63,14 @@ const ja: Messages = {
 		},
 		'sunrise-sunset': {
 			title: '日の出と日の入り',
-			detail: '現代的な簡略化で、江戸時代の時計のやり方ではありません。',
+			detail:
+				'江戸時代初期のやり方だった可能性はありますが、18〜19世紀の定めではありません。',
 		},
 	},
 	solarTimes: {
 		sunrise: '日の出',
 		morning: '朝',
-		noon: '昼',
+		noon: '正午',
 		afternoon: '昼過ぎ',
 		sunset: '日の入り',
 		evening: '宵',

@@ -8,7 +8,7 @@
 <h2 id="about">Time that stretches with the sun</h2>
 
 <p class="about__lead">
-	For most of the Edo period (1603–1868), Japan did not divide the day into 24
+	Throughout the Edo period (1603–1868), Japan did not divide the day into 24
 	equal hours. Daytime was cut into six equal periods, and so was the night. In
 	summer a daytime period could last well over two hours, a night period barely
 	more than one; in winter it was the other way round. This clock shows that
@@ -18,10 +18,10 @@
 <h3>Reading the clock</h3>
 <p>
 	Each period carries an animal of the Chinese zodiac and a number. The numbers
-	count down from nine to four, once through the day and once through the night:
-	that was how many times the temple bell struck. Noon is the period of the
-	Horse (午, 九), midnight that of the Rat (子, 九). The two periods marked 六
-	(six) open the day and the night. The first is called
+	count down from nine to four twice a day, starting at noon and again at
+	midnight: that was how many times the temple bell struck. Noon is the period
+	of the Horse (午, 九), midnight that of the Rat (子, 九). The two periods
+	marked 六 (six) open the day and the night. The first is called
 	<em>ake-mutsu</em> (明六つ, "dawn six"), the second <em>kure-mutsu</em> (暮六つ,
 	"dusk six").
 </p>
@@ -43,26 +43,28 @@
 	<li>
 		<strong>Until 1798</strong>, the almanacs placed the border a fixed 2.5
 		<em>koku</em> before sunrise and after sunset. A koku was a hundredth of a day,
-		so this comes to 36 minutes, counted from the moment the centre of the sun touches
+		so this comes to 36 minutes, counted from the moment the centre of the sun crosses
 		the horizon. At the equinox the "day" between the two sixes thus lasted 55 koku
 		(13.2 hours) instead of 50.
 	</li>
 	<li>
-		<strong>From 1798</strong>, with the Kansei calendar, the astronomer
-		Takahashi Yoshitoki replaced the fixed time with an angle. The day begins
-		when the centre of the sun stands 7°21′40″ (about 7.36°) below the horizon.
-		He calibrated the angle so that it gave exactly the old 36 minutes at Kyoto
-		on the equinox. (The calendar itself prints 7°21′36″; the few seconds of arc
-		come from rounding.) The rule stayed in force until 1871; in 1873 Japan
-		switched to equal hours.
+		<strong>From 1798</strong>, with the Kansei calendar (the almanacs applied
+		it from 1799), the astronomer Takahashi Yoshitoki replaced the fixed time
+		with an angle. The day begins when the centre of the sun stands about
+		7°21′40″ (7.36°) below the horizon. He chose the angle so that it gave
+		exactly the old 36 minutes at Kyoto on the equinox. The calendar's treatise
+		writes it as 7.36°, which is 7°21′36″; recomputed from Kyoto's latitude it
+		comes to 7°21′41″, and the 7°21′40″ used today rests on a slightly different
+		figure for that latitude. The rule stayed in force until the calendar reform
+		at the end of 1872; on 1 January 1873 Japan switched to equal hours.
 	</li>
 </ul>
 <p>
 	The switch made sense: how bright it is depends on how deep the sun is, not on
-	how long ago it set. Under the new rule the margin grew to about 3 koku (43
-	minutes) at the solstices. Around the equinox the sun sinks steeply and
-	reaches that depth quickly; around the solstices, and the farther north you
-	go, it slides down at a shallow angle and takes much longer.
+	how long ago it set. Under the new rule the margin grew to about 3 koku
+	(around 40 to 43 minutes) at the solstices. Around the equinox the sun sinks
+	steeply and reaches that depth quickly; around the solstices, and the farther
+	north you go, it slides down at a shallow angle and takes much longer.
 </p>
 
 <h3>How much difference does it make?</h3>
@@ -79,14 +81,15 @@
 {/if}
 <p>
 	In Edo itself, today's Tokyo, the gap was 32 to 38 minutes at each end of the
-	day. In Germany, at about 52° north, it is much larger:
+	day, measured from the visible sunrise and sunset. In Germany, at about 52°
+	north, it is much larger:
 </p>
 <div class="about__table">
 	<table>
 		<thead>
 			<tr>
 				<th scope="col">At 52° north</th>
-				<th scope="col">Dawn and dusk gap</th>
+				<th scope="col">Gap to visible sunrise and sunset</th>
 				<th scope="col">One day period</th>
 				<th scope="col">One night period</th>
 			</tr>
@@ -149,8 +152,8 @@
 	bounded by sunrise and sunset. A study from 1977 suggests that this may have
 	been the practice in the early Edo period. For the 18th and 19th centuries,
 	though, the almanacs and the astronomers' records clearly count from dawn to
-	dusk. How carefully ordinary people set their clocks and how precisely the
-	temple bells kept time is not known.
+	dusk. We found no source on how carefully ordinary people set their clocks or
+	how precisely the temple bells kept time.
 </p>
 
 <h3>Sources</h3>

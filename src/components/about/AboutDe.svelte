@@ -8,7 +8,7 @@
 <h2 id="about">Zeit, die sich mit der Sonne dehnt</h2>
 
 <p class="about__lead">
-	Fast die ganze Edo-Zeit hindurch (1603–1868) teilte Japan den Tag nicht in 24
+	Die ganze Edo-Zeit hindurch (1603–1868) teilte Japan den Tag nicht in 24
 	gleich lange Stunden. Der helle Tag wurde in sechs gleiche Abschnitte geteilt,
 	die Nacht ebenso. Im Sommer konnte ein Tagesabschnitt deutlich über zwei
 	Stunden dauern, ein Nachtabschnitt kaum mehr als eine; im Winter war es
@@ -18,8 +18,8 @@
 <h3>Die Uhr lesen</h3>
 <p>
 	Jeder Abschnitt trägt ein Tier des chinesischen Tierkreises und eine Zahl. Die
-	Zahlen zählen von neun bis vier herunter, einmal durch den Tag und einmal
-	durch die Nacht: So oft schlug die Tempelglocke. Mittag ist der Abschnitt des
+	Zahlen zählen zweimal am Tag von neun bis vier herunter, ab Mittag und wieder
+	ab Mitternacht: So oft schlug die Tempelglocke. Mittag ist der Abschnitt des
 	Pferdes (午, 九), Mitternacht der der Ratte (子, 九). Die beiden mit 六
 	(sechs) markierten Abschnitte eröffnen den Tag und die Nacht. Der erste heißt
 	<em>ake-mutsu</em> (明六つ, „Sechs der Morgendämmerung“), der zweite
@@ -42,36 +42,39 @@
 </p>
 <ul>
 	<li>
-		<strong>Bis 1798</strong> legten die Kalender die Grenze fest auf 2,5
+		<strong>Bis 1798</strong> legten die Kalender die Grenze auf feste 2,5
 		<em>koku</em> vor Sonnenaufgang und nach Sonnenuntergang. Ein koku war ein Hundertstel
 		eines Tages, das ergibt also 36 Minuten, gezählt ab dem Moment, in dem die Mitte
-		der Sonne den Horizont berührt. Zur Tagundnachtgleiche dauerte der „Tag“ zwischen
-		den beiden Sechsen damit 55 koku (13,2 Stunden) statt 50.
+		der Sonne den Horizont überschreitet. Zur Tagundnachtgleiche dauerte der „Tag“
+		zwischen den beiden Sechsen damit 55 koku (13,2 Stunden) statt 50.
 	</li>
 	<li>
-		<strong>Ab 1798</strong>, mit dem Kansei-Kalender, ersetzte der Astronom
-		Takahashi Yoshitoki die feste Zeit durch einen Winkel. Der Tag beginnt, wenn
-		die Mitte der Sonne 7°21′40″ (etwa 7,36°) unter dem Horizont steht. Er
-		eichte den Winkel so, dass er in Kyōto zur Tagundnachtgleiche genau die
-		alten 36 Minuten ergab. (Der Kalender selbst nennt 7°21′36″; die paar
-		Bogensekunden kommen vom Runden.) Die Regel galt bis 1871; 1873 stellte
-		Japan auf gleich lange Stunden um.
+		<strong>Ab 1798</strong>, mit dem Kansei-Kalender (die Kalender wandten ihn
+		ab 1799 an), ersetzte der Astronom Takahashi Yoshitoki die feste Zeit durch
+		einen Winkel. Der Tag beginnt, wenn die Mitte der Sonne etwa 7°21′40″
+		(7,36°) unter dem Horizont steht. Er wählte den Winkel so, dass er in Kyoto
+		zur Tagundnachtgleiche genau die alten 36 Minuten ergab. Die Abhandlung zum
+		Kalender schreibt ihn als 7,36°, also 7°21′36″; aus der Breite von Kyoto
+		nachgerechnet ergeben sich 7°21′41″, und die heute verwendeten 7°21′40″
+		beruhen auf einem leicht abweichenden Wert für diese Breite. Die Regel galt
+		bis zur Kalenderreform Ende 1872; am 1. Januar 1873 stellte Japan auf gleich
+		lange Stunden um.
 	</li>
 </ul>
 <p>
 	Der Wechsel war sinnvoll: Wie hell es ist, hängt davon ab, wie tief die Sonne
 	steht, nicht davon, wie lange sie schon untergegangen ist. Nach der neuen
-	Regel wuchs der Abstand um die Sonnenwenden auf etwa 3 koku (43 Minuten). Um
-	die Tagundnachtgleiche sinkt die Sonne steil und erreicht diese Tiefe schnell;
-	um die Sonnenwenden, und je weiter man nach Norden kommt, gleitet sie flach
-	hinab und braucht viel länger.
+	Regel wuchs der Abstand um die Sonnenwenden auf etwa 3 koku (rund 40 bis 43
+	Minuten). Um die Tagundnachtgleiche sinkt die Sonne steil und erreicht diese
+	Tiefe schnell; um die Sonnenwenden, und je weiter man nach Norden kommt,
+	gleitet sie flach hinab und braucht viel länger.
 </p>
 
 <h3>Wie viel macht das aus?</h3>
 {#if today}
 	<p class="about__today">
-		Wo du heute bist, geht die Sonne um {today.sunrise} auf, ake-mutsu fällt aber
-		schon auf {today.dawn}, {today.dawnGap} Minuten früher. Sie geht um {today.sunset}
+		Wo du heute bist, geht die Sonne um {today.sunrise} auf, ake-mutsu ist aber schon
+		um {today.dawn}, {today.dawnGap} Minuten früher. Sie geht um {today.sunset}
 		unter, und kure-mutsu folgt um {today.dusk}, {today.duskGap} Minuten später.
 		{#if today.usedFallback}
 			Heute Nacht sinkt die Sonne gar nicht 7,36° unter den Horizont, deshalb
@@ -81,14 +84,15 @@
 {/if}
 <p>
 	In Edo selbst, dem heutigen Tokio, betrug der Abstand an jedem Ende des Tages
-	32 bis 38 Minuten. In Deutschland, auf etwa 52° Nord, ist er viel größer:
+	32 bis 38 Minuten, gemessen ab dem sichtbaren Sonnenauf- und -untergang. In
+	Deutschland, auf etwa 52° Nord, ist er viel größer:
 </p>
 <div class="about__table">
 	<table>
 		<thead>
 			<tr>
 				<th scope="col">Auf 52° Nord</th>
-				<th scope="col">Abstand der Dämmerung</th>
+				<th scope="col">Abstand zum sichtbaren Sonnenauf- und -untergang</th>
 				<th scope="col">Ein Tagesabschnitt</th>
 				<th scope="col">Ein Nachtabschnitt</th>
 			</tr>
@@ -142,8 +146,8 @@
 	selbsttätig zwischen ihnen um. Andere behielten ein gleichmäßiges Werk und
 	hatten stattdessen verschiebbare Stundenmarken auf dem Zifferblatt. So oder so
 	musste sie jemand etwa alle 15 Tage anpassen, einmal für jeden der 24
-	Abschnitte des Sonnenjahres (sekki). Die berühmteste Ausnahme ist Tanaka
-	Hisashiges Myriaden-Jahre-Uhr (Mannen-dokei) von 1851, die die Länge ihrer
+	Jahresteile nach dem Sonnenlauf (sekki). Die berühmteste Ausnahme ist Tanaka
+	Hisashiges Zehntausendjahresuhr (Mannen-dokei) von 1851, die die Länge ihrer
 	Stunden stufenlos veränderte, mit der Dämmerung schon eingebaut.
 </p>
 
@@ -154,8 +158,8 @@
 	legt nahe, dass das in der frühen Edo-Zeit so gehandhabt worden sein könnte.
 	Für das 18. und 19. Jahrhundert zählen die Kalender und die Aufzeichnungen der
 	Astronomen aber eindeutig von Dämmerung zu Dämmerung. Wie sorgfältig
-	gewöhnliche Leute ihre Uhren stellten und wie genau die Tempelglocken die Zeit
-	hielten, ist nicht bekannt.
+	gewöhnliche Leute ihre Uhren stellten und wie pünktlich die Tempelglocken
+	schlugen, dazu haben wir keine Quelle gefunden.
 </p>
 
 <h3>Quellen</h3>

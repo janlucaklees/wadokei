@@ -59,7 +59,7 @@ const de: Messages = {
 		'sun-depression': {
 			title:
 				'in der Morgen- und Abenddämmerung, Sonne 7,36° unter dem Horizont',
-			detail: 'Die amtliche Regel von 1798 bis 1871. Empfohlen.',
+			detail: 'Die amtliche Regel von 1798 bis 1872. Empfohlen.',
 		},
 		'fixed-offset': {
 			title:
@@ -69,7 +69,7 @@ const de: Messages = {
 		'sunrise-sunset': {
 			title: 'bei Sonnenaufgang und Sonnenuntergang',
 			detail:
-				'Eine moderne Vereinfachung, nicht das, was die Uhren der Edo-Zeit taten.',
+				'Vielleicht die Praxis der frühen Edo-Zeit, aber nicht die Regel des 18. und 19. Jahrhunderts.',
 		},
 	},
 	solarTimes: {

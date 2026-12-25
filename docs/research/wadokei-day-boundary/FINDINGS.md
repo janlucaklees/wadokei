@@ -47,7 +47,9 @@ The National Astronomical Observatory of Japan (NAOJ) defines 夜明 and 日暮 
 
 ### Official definition
 
-Before the Kansei calendar the boundary was fixed at 2.5 koku before sunrise and after sunset; with 100 koku per day that is 36 min [@naoj-wiki-yoake; @hashimoto-utcp-tanaka]. The Kansei calendar (寛政暦, in force from 1798) switched to a sun depression angle: Takahashi Yoshitoki computed 7°21′40″ in 1797 from the equinox at Kyoto, and the definition stayed in use until 1871 [@hoyanagi-1977-chigaku; @naoj-topics-hakumei]. The angle is 2.5 koku (9° of rotation) at Kyoto's equinox, from sin h = −cos φ sin 9° with φ = 35°00′36″; the Kansei calendar book prints 7°21′36″, NAOJ derives 7°21′41″, and modern almanacs print 7°21′40″ [@naoj-wiki-yoake; @hashimoto-utcp-tanaka]. The Tenpō calendar kept the same value [@naoj-wiki-yoake].
+Before the Kansei calendar the boundary was fixed at 2.5 koku before sunrise and after sunset; with 100 koku per day that is 36 min [@naoj-wiki-yoake; @hashimoto-utcp-tanaka]. The Kansei calendar (寛政暦, in force from 1798) switched to a sun depression angle: Takahashi Yoshitoki computed 7°21′40″ in 1797 from the equinox at Kyoto, and the definition stayed in use until 1871 [@hoyanagi-1977-chigaku; @naoj-topics-hakumei]. The angle is 2.5 koku (9° of rotation) at Kyoto's equinox, from sin h = −cos φ sin 9° with φ = 35°00′36″; the Kansei calendar book prints 7°21′36″, NAOJ derives 7°21′41″, and modern almanacs print 7°21′40″ [@naoj-wiki-yoake; @hashimoto-utcp-tanaka]. The Tenpō calendar kept the same value [@naoj-wiki-yoake]. The Kansei treatise writes the angle in centesimal units as 7.36° (7度36分, i.e. 7°21′36″); 7°21′40″ comes from a slightly different latitude for Kyoto used in the modern almanac definition printed since 1912 [@naoj-wiki-yoake]. The new values first appear in the 1799 almanac [@naoj-wiki-chuuya-kokusu].
+
+Sources disagree on when the rule ended: Hoyanagi says it was used until 1871 [@hoyanagi-1977-chigaku], while NAOJ ties 明六つ/暮六つ to the time before the end of Meiji 5 [@naoj-wiki-yoake] and Japanese Wikipedia dates the switch to equal hours to Meiji 5/12/3, i.e. 1 January 1873 [@jawiki-wadokei]. The page says "until the calendar reform at the end of 1872".
 
 ### Day length from 六 to 六 in the almanacs
 
@@ -101,3 +103,4 @@ The Seiko Museum states that day and night were defined by sunrise and sunset [@
 ## Timeline
 
 - 2026-12-25 - initial entry
+- 2026-12-25 - after a fact check of the page: added the 7.36° notation, the 1799 almanac start and the 1871/1872 disagreement
