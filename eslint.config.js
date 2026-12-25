@@ -12,7 +12,6 @@ const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
 export default ts.config(
 	includeIgnoreFile(gitignorePath),
-	{ ignores: ['docs/'] },
 	js.configs.recommended,
 	tseslint.configs.recommended,
 	...ts.configs.recommended,
