@@ -68,7 +68,9 @@
 		return 'rgb(70 146 210)';
 	}
 
-	function altitudeAt(angle: number): number {
+	// Takes the altitudes as an argument so the template re-reads them when
+	// they change; Svelte does not see a variable read inside a function.
+	function altitudeAt(altitudes: Array<number>, angle: number): number {
 		const fraction = ((((angle - Math.PI) / (2 * Math.PI)) % 1) + 1) % 1;
 		return altitudes[Math.floor(fraction * STEPS) % STEPS];
 	}
@@ -112,7 +114,7 @@
 			/>
 		{/each}
 		{#each stars as star, index (index)}
-			{@const altitude = altitudeAt(star.angle)}
+			{@const altitude = altitudeAt(altitudes, star.angle)}
 			{#if altitude < -9}
 				{@const [x, y] = polar(star.angle, star.radius)}
 				<circle
@@ -138,7 +140,7 @@
 
 	{#each periods as face (face.period.zodiacSign)}
 		{@const p = face.period}
-		{@const light = altitudeAt(face.mid) > 1}
+		{@const light = altitudeAt(altitudes, face.mid) > 1}
 		{@const [kx, ky] = polar(face.mid, 1040)}
 		{@const [nx, ny] = polar(face.mid, 715)}
 		{@const [bx, by] = polar(face.mid, 635)}
