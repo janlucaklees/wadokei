@@ -31,7 +31,7 @@ Each period is labeled with:
 
 A ring of 24 fixed modern hours is also visible on the face, so both time systems can be read side by side.
 
-Out of the box, the clock estimates your location from your time zone, which can put the periods several minutes off. For precise local sunrise and sunset times, share your location with the browser or enter your coordinates by hand. Your choice is stored only in your browser and never sent anywhere. The page is available in English, German and Japanese and follows your browser's language unless you pick one in the settings.
+Out of the box, the clock estimates your location from your time zone, which can put the periods several minutes off. For precise local sunrise and sunset times, share your location with the browser or enter your coordinates by hand. Your choice is stored only in your browser and never sent anywhere. The page is available in English, German and Japanese and follows your browser's language unless you pick one with the switcher at the top right.
 
 ## Donations
 

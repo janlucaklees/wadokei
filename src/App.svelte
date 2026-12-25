@@ -8,6 +8,7 @@
 	import Sora from './components/designs/Sora.svelte';
 	import LocationSettings from './components/LocationSettings.svelte';
 	import About from './components/About.svelte';
+	import LanguageSwitcher from './components/LanguageSwitcher.svelte';
 
 	import {
 		deriveLocationFromTimeZone,
@@ -88,6 +89,7 @@
 
 <main>
 	<section class="clock" aria-label={$t.clockLabel}>
+		<LanguageSwitcher />
 		<div class="clock__face">
 			{#if design}
 				<svelte:component
@@ -166,6 +168,12 @@
 			&:hover,
 			&:focus-visible {
 				opacity: 1;
+			}
+
+			// On narrow screens the centred link would run into the settings button.
+			@media (max-width: 480px) {
+				left: 1rem;
+				transform: none;
 			}
 		}
 	}

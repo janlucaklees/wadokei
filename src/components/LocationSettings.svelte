@@ -8,9 +8,8 @@
 		type ClockLocation,
 		type StoredLocation,
 	} from '../lib/location';
-	import { LANGUAGES, language, t, type Language } from '../lib/i18n';
+	import { t } from '../lib/i18n';
 	import type { GeolocationFailure } from '../lib/i18n/messages';
-	import { settings } from '../lib/settings';
 	import DayBoundaryPicker from './DayBoundaryPicker.svelte';
 
 	export let location: ClockLocation;
@@ -33,11 +32,6 @@
 
 	function formatCoordinate(value: number): string {
 		return String(Math.round(value * 10000) / 10000);
-	}
-
-	function handleLanguageChange(event: Event): void {
-		const code = (event.currentTarget as HTMLSelectElement).value as Language;
-		settings.update((current) => ({ ...current, language: code }));
 	}
 
 	async function handleUseBrowserLocation(): Promise<void> {
@@ -88,15 +82,6 @@
 			on:click={() => dispatch('close')}>×</button
 		>
 	</header>
-
-	<label class="location-settings__language">
-		{$t.language}
-		<select value={$language} on:change={handleLanguageChange}>
-			{#each LANGUAGES as option (option.code)}
-				<option value={option.code}>{option.name}</option>
-			{/each}
-		</select>
-	</label>
 
 	<h3>{$t.location}</h3>
 	{#if location.source === 'timezone'}
@@ -229,23 +214,6 @@
 
 		&__read {
 			color: inherit;
-		}
-
-		&__language {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 0.5rem;
-			margin: 0.75rem 0 0;
-
-			select {
-				font: inherit;
-				color: inherit;
-				padding: 0.25rem 0.4rem;
-				border: 1px solid var(--line-color);
-				border-radius: 0.4rem;
-				background-color: var(--label-bg-color);
-			}
 		}
 
 		p {
