@@ -85,7 +85,7 @@ run = [
 [tasks."generate:timezones"]
 description = "Regenerates src/lib/timezoneCoordinates.ts from the zone tables of the devtools image"
 depends = ["devtools:build"]
-run = "docker compose run --rm -T tools bun scripts/generate-timezone-coordinates.ts /usr/share/zoneinfo/zone.tab /usr/share/zoneinfo/tzdata.zi"
+run = "docker compose run --rm -T tools bun tools/generate-timezone-coordinates.ts /usr/share/zoneinfo/zone.tab /usr/share/zoneinfo/tzdata.zi"
 
 # ---------------------------------------------------------------- checks
 
