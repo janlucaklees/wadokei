@@ -110,13 +110,9 @@
 		} as Period,
 	];
 
+	// The dial maps exactly 24 hours to one turn, so the night ends at today's
+	// dawn plus one day; tomorrow's real dawn would leave a gap or an overlap.
 	$: today = getDayBorders(time, latitude, longitude, dayBoundary);
-	$: tomorrow = getDayBorders(
-		addDays(time, 1),
-		latitude,
-		longitude,
-		dayBoundary,
-	);
 </script>
 
 <svg
@@ -130,7 +126,7 @@
 		<SvgPeriod timedPeriod={period} {radius} />
 	{/each}
 
-	{#each getTimedPeriods(nightPeriods, today.dusk, tomorrow.dawn) as period (period.period.zodiacSign)}
+	{#each getTimedPeriods(nightPeriods, today.dusk, addDays(today.dawn, 1)) as period (period.period.zodiacSign)}
 		<SvgPeriod timedPeriod={period} {radius} />
 	{/each}
 
