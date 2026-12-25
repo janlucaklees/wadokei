@@ -19,6 +19,10 @@ export const SUN_DEPRESSION_DEGREES = 7 + 21 / 60 + 40 / 3600;
 export const FIXED_OFFSET_MINUTES = 36;
 
 SunCalc.addTime(-SUN_DEPRESSION_DEGREES, 'akeMutsu', 'kureMutsu');
+// The almanacs counted the 36 minutes from the sun's centre on the horizon,
+// not from the modern apparent sunrise (upper edge, with refraction), which
+// comes about 4 minutes earlier.
+SunCalc.addTime(0, 'centreRise', 'centreSet');
 
 export type DayBorders = {
 	dawn: Date;
@@ -51,12 +55,23 @@ export function getDayBorders(
 ): DayBorders {
 	const times = SunCalc.getTimes(date, latitude, longitude) as ReturnType<
 		typeof SunCalc.getTimes
-	> & { akeMutsu?: Date; kureMutsu?: Date };
+	> & {
+		akeMutsu?: Date;
+		kureMutsu?: Date;
+		centreRise?: Date;
+		centreSet?: Date;
+	};
 	const { sunrise, sunset } = times;
 
 	const fixed = {
-		dawn: shiftMinutes(sunrise, -FIXED_OFFSET_MINUTES),
-		dusk: shiftMinutes(sunset, FIXED_OFFSET_MINUTES),
+		dawn: shiftMinutes(
+			isValidDate(times.centreRise) ? times.centreRise : sunrise,
+			-FIXED_OFFSET_MINUTES,
+		),
+		dusk: shiftMinutes(
+			isValidDate(times.centreSet) ? times.centreSet : sunset,
+			FIXED_OFFSET_MINUTES,
+		),
 	};
 
 	switch (boundary) {

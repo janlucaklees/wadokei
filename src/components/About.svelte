@@ -54,9 +54,11 @@
 	<h3 id="day-boundary">Where does the day begin?</h3>
 	<p>
 		Not at sunrise. Ake-mutsu was struck in the dawn, while the sun was still
-		below the horizon, and kure-mutsu in the dusk, after the sun had set. The
-		everyday rule of thumb: it is day as soon as you can make out the lines in
-		the palm of your hand. Today this would be called civil twilight.
+		below the horizon, and kure-mutsu in the dusk, after the sun had set. One
+		account gives a rule of thumb: it is day as soon as you can make out the
+		lines in the palm of your hand. Another describes dusk as the moment you can
+		no longer tell faces apart, roughly half an hour after sunset. Today this
+		would be called civil twilight.
 	</p>
 	<p>
 		The calendar makers needed something more exact, and their rule changed over
@@ -66,22 +68,26 @@
 		<li>
 			<strong>Until 1798</strong>, the almanacs placed the border a fixed 2.5
 			<em>koku</em> before sunrise and after sunset. A koku was a hundredth of a day,
-			so this comes to 36 minutes.
+			so this comes to 36 minutes, counted from the moment the centre of the sun touches
+			the horizon. At the equinox the "day" between the two sixes thus lasted 55 koku
+			(13.2 hours) instead of 50.
 		</li>
 		<li>
 			<strong>From 1798</strong>, with the Kansei calendar, the astronomer
 			Takahashi Yoshitoki replaced the fixed time with an angle. The day begins
 			when the centre of the sun stands 7°21′40″ (about 7.36°) below the
 			horizon. He calibrated the angle so that it gave exactly the old 36
-			minutes at Kyoto on the equinox. The rule stayed in force until 1871; in
-			1873 Japan switched to equal hours.
+			minutes at Kyoto on the equinox. (The calendar itself prints 7°21′36″; the
+			few seconds of arc come from rounding.) The rule stayed in force until
+			1871; in 1873 Japan switched to equal hours.
 		</li>
 	</ul>
 	<p>
 		The switch made sense: how bright it is depends on how deep the sun is, not
-		on how long ago it set. Around the equinox the sun sinks steeply and reaches
-		that depth quickly; around the solstices, and the farther north you go, it
-		slides down at a shallow angle and takes much longer.
+		on how long ago it set. Under the new rule the margin grew to about 3 koku
+		(43 minutes) at the solstices. Around the equinox the sun sinks steeply and
+		reaches that depth quickly; around the solstices, and the farther north you
+		go, it slides down at a shallow angle and takes much longer.
 	</p>
 
 	<h3>How much difference does it make?</h3>
@@ -208,6 +214,12 @@
 			<a
 				href="https://museum.seiko.co.jp/en/knowledge/relation_16/"
 				rel="noreferrer">Seiko Museum: the Edo time system</a
+			>
+		</li>
+		<li>
+			<a
+				href="https://museum.seiko.co.jp/en/collections/traditional_Japanese_clock/"
+				rel="noreferrer">Seiko Museum: traditional Japanese clocks</a
 			>
 		</li>
 		<li>
