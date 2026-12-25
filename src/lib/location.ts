@@ -1,3 +1,4 @@
+import type { GeolocationFailure } from './i18n/messages';
 import timezoneCoordinates from './timezoneCoordinates';
 
 export type Coordinates = { latitude: number; longitude: number };
@@ -56,7 +57,7 @@ export function deriveLocationFromTimeZone(
 export function requestBrowserCoordinates(): Promise<Coordinates> {
 	return new Promise((resolve, reject) => {
 		if (!('geolocation' in navigator)) {
-			reject(new Error('Your browser cannot share its location.'));
+			reject(new GeolocationError('unsupported'));
 			return;
 		}
 
@@ -66,18 +67,24 @@ export function requestBrowserCoordinates(): Promise<Coordinates> {
 					latitude: position.coords.latitude,
 					longitude: position.coords.longitude,
 				}),
-			(error) => reject(new Error(describeGeolocationError(error))),
+			(error) => reject(new GeolocationError(classifyGeolocationError(error))),
 			{ enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 },
 		);
 	});
 }
 
-function describeGeolocationError(error: GeolocationPositionError): string {
-	if (error.code === error.PERMISSION_DENIED) {
-		return 'Access to your location was denied. You can allow it in your browser settings or enter your coordinates below.';
+// Carries why the browser gave no location; the panel shows it in the page's
+// language.
+export class GeolocationError extends Error {
+	constructor(readonly reason: GeolocationFailure) {
+		super(reason);
 	}
-	if (error.code === error.TIMEOUT) {
-		return 'Your browser took too long to find your location. Please try again.';
-	}
-	return 'Your browser could not determine your location.';
+}
+
+function classifyGeolocationError(
+	error: GeolocationPositionError,
+): GeolocationFailure {
+	if (error.code === error.PERMISSION_DENIED) return 'denied';
+	if (error.code === error.TIMEOUT) return 'timeout';
+	return 'unavailable';
 }

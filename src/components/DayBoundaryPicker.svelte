@@ -1,25 +1,11 @@
 <script lang="ts">
 	import { DAY_BOUNDARIES, type DayBoundary } from '../lib/dayBoundary';
+	import { t } from '../lib/i18n';
 	import { settings } from '../lib/settings';
 
 	// Radio groups need a name that is unique on the page; the picker appears
 	// both in the settings panel and in the article.
 	export let name: string;
-
-	const labels: Record<DayBoundary, { title: string; detail: string }> = {
-		'sun-depression': {
-			title: 'Dawn and dusk, sun 7.36° below the horizon',
-			detail: 'The official rule from 1798 to 1871. Recommended.',
-		},
-		'fixed-offset': {
-			title: 'Dawn and dusk, 36 minutes before sunrise and after sunset',
-			detail: 'The older rule of the almanacs, before 1798.',
-		},
-		'sunrise-sunset': {
-			title: 'Sunrise and sunset',
-			detail: 'A modern simplification, not what the Edo clocks did.',
-		},
-	};
 
 	function choose(boundary: DayBoundary): void {
 		settings.update((current) => ({ ...current, dayBoundary: boundary }));
@@ -27,7 +13,7 @@
 </script>
 
 <fieldset class="day-boundary-picker">
-	<legend>Day and night begin at</legend>
+	<legend>{$t.dayBoundaryLegend}</legend>
 	{#each DAY_BOUNDARIES as boundary (boundary)}
 		<label class="day-boundary-picker__option">
 			<input
@@ -38,9 +24,11 @@
 				on:change={() => choose(boundary)}
 			/>
 			<span>
-				<span class="day-boundary-picker__title">{labels[boundary].title}</span>
+				<span class="day-boundary-picker__title"
+					>{$t.dayBoundaries[boundary].title}</span
+				>
 				<span class="day-boundary-picker__detail"
-					>{labels[boundary].detail}</span
+					>{$t.dayBoundaries[boundary].detail}</span
 				>
 			</span>
 		</label>

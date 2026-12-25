@@ -2,11 +2,15 @@
 	import { createEventDispatcher } from 'svelte';
 
 	import {
+		GeolocationError,
 		isValidCoordinates,
 		requestBrowserCoordinates,
 		type ClockLocation,
 		type StoredLocation,
 	} from '../lib/location';
+	import { LANGUAGES, language, t, type Language } from '../lib/i18n';
+	import type { GeolocationFailure } from '../lib/i18n/messages';
+	import { settings } from '../lib/settings';
 	import DayBoundaryPicker from './DayBoundaryPicker.svelte';
 
 	export let location: ClockLocation;
@@ -17,9 +21,11 @@
 		close: void;
 	}>();
 
+	// Errors are kept as keys, so they follow a change of language.
 	let isLocating = false;
-	let browserError = '';
-	let manualError = '';
+	let browserError: GeolocationFailure | null = null;
+	let manualError: 'bothCoordinatesNeeded' | 'coordinatesOutOfRange' | null =
+		null;
 	let latitudeInput = formatCoordinate(location.latitude);
 	let longitudeInput = formatCoordinate(location.longitude);
 
@@ -29,17 +35,23 @@
 		return String(Math.round(value * 10000) / 10000);
 	}
 
+	function handleLanguageChange(event: Event): void {
+		const code = (event.currentTarget as HTMLSelectElement).value as Language;
+		settings.update((current) => ({ ...current, language: code }));
+	}
+
 	async function handleUseBrowserLocation(): Promise<void> {
 		isLocating = true;
-		browserError = '';
-		manualError = '';
+		browserError = null;
+		manualError = null;
 		try {
 			const coordinates = await requestBrowserCoordinates();
 			latitudeInput = formatCoordinate(coordinates.latitude);
 			longitudeInput = formatCoordinate(coordinates.longitude);
 			dispatch('choose', { source: 'browser', ...coordinates });
 		} catch (error) {
-			browserError = (error as Error).message;
+			browserError =
+				error instanceof GeolocationError ? error.reason : 'unavailable';
 		} finally {
 			isLocating = false;
 		}
@@ -52,66 +64,63 @@
 			String(latitudeInput).trim() === '' ||
 			String(longitudeInput).trim() === ''
 		) {
-			manualError = 'Please enter both latitude and longitude.';
+			manualError = 'bothCoordinatesNeeded';
 			return;
 		}
 		if (!isValidCoordinates(latitude, longitude)) {
-			manualError =
-				'Latitude must be between -90 and 90, longitude between -180 and 180 (decimal degrees).';
+			manualError = 'coordinatesOutOfRange';
 			return;
 		}
 
-		manualError = '';
-		browserError = '';
+		manualError = null;
+		browserError = null;
 		dispatch('choose', { source: 'manual', latitude, longitude });
 	}
 </script>
 
 <section class="location-settings" aria-labelledby="location-settings-title">
 	<header class="location-settings__header">
-		<h2 id="location-settings-title">Settings</h2>
+		<h2 id="location-settings-title">{$t.settings}</h2>
 		<button
 			class="location-settings__close"
 			type="button"
-			aria-label="Close"
+			aria-label={$t.close}
 			on:click={() => dispatch('close')}>×</button
 		>
 	</header>
 
-	<h3>Location</h3>
+	<label class="location-settings__language">
+		{$t.language}
+		<select value={$language} on:change={handleLanguageChange}>
+			{#each LANGUAGES as option (option.code)}
+				<option value={option.code}>{option.name}</option>
+			{/each}
+		</select>
+	</label>
+
+	<h3>{$t.location}</h3>
 	{#if location.source === 'timezone'}
 		{#if hasCity}
 			<p>
-				The clock currently uses an approximate location based on your time
-				zone,
-				<strong>{location.timeZone}</strong>. Sunrise and sunset, and with them
-				the length of each hour, may be off by several minutes.
+				{$t.timeZoneApproximate.before}<strong>{location.timeZone}</strong>{$t
+					.timeZoneApproximate.after}
 			</p>
 		{:else}
 			<p>
-				Your time zone, <strong>{location.timeZone}</strong>, does not tell
-				where you are, so the clock assumes a place on the equator. The hours
-				may be off considerably.
+				{$t.timeZoneEquator.before}<strong>{location.timeZone}</strong>{$t
+					.timeZoneEquator.after}
 			</p>
 		{/if}
-		<p>For an exact clock, share your location or enter your coordinates.</p>
-	{:else if location.source === 'browser'}
-		<p>
-			The clock uses the location your browser shared:
-			<strong
-				>{formatCoordinate(location.latitude)}, {formatCoordinate(
-					location.longitude,
-				)}</strong
-			>.
-		</p>
+		<p>{$t.forExactClock}</p>
 	{:else}
+		{@const framed =
+			location.source === 'browser' ? $t.browserLocation : $t.manualLocation}
 		<p>
-			The clock uses the coordinates you entered:
-			<strong
+			{framed.before}<strong
 				>{formatCoordinate(location.latitude)}, {formatCoordinate(
 					location.longitude,
 				)}</strong
-			>.
+			>{framed.after}
 		</p>
 	{/if}
 
@@ -122,13 +131,15 @@
 		on:click={handleUseBrowserLocation}
 	>
 		{isLocating
-			? 'Locating…'
+			? $t.locating
 			: location.source === 'browser'
-				? 'Update my location'
-				: 'Use my location'}
+				? $t.updateMyLocation
+				: $t.useMyLocation}
 	</button>
 	{#if browserError}
-		<p class="location-settings__error" role="alert">{browserError}</p>
+		<p class="location-settings__error" role="alert">
+			{$t.geolocation[browserError]}
+		</p>
 	{/if}
 
 	<form
@@ -136,31 +147,31 @@
 		on:submit|preventDefault={handleSaveManualCoordinates}
 	>
 		<fieldset>
-			<legend>Or enter coordinates (decimal degrees)</legend>
+			<legend>{$t.enterCoordinates}</legend>
 			<label>
-				Latitude
+				{$t.latitude}
 				<input
 					name="latitude"
 					inputmode="decimal"
 					autocomplete="off"
-					placeholder="e.g. 35.6895"
+					placeholder={$t.latitudeExample}
 					bind:value={latitudeInput}
 				/>
 			</label>
 			<label>
-				Longitude
+				{$t.longitude}
 				<input
 					name="longitude"
 					inputmode="decimal"
 					autocomplete="off"
-					placeholder="e.g. 139.6917"
+					placeholder={$t.longitudeExample}
 					bind:value={longitudeInput}
 				/>
 			</label>
-			<button type="submit">Save coordinates</button>
+			<button type="submit">{$t.saveCoordinates}</button>
 		</fieldset>
 		{#if manualError}
-			<p class="location-settings__error" role="alert">{manualError}</p>
+			<p class="location-settings__error" role="alert">{$t[manualError]}</p>
 		{/if}
 	</form>
 
@@ -170,18 +181,16 @@
 			type="button"
 			on:click={() => dispatch('reset')}
 		>
-			Forget my location and use the time zone again
+			{$t.forgetLocation}
 		</button>
 	{/if}
 
 	<DayBoundaryPicker name="day-boundary-settings" />
-	<a class="location-settings__read" href="#day-boundary">What do these mean?</a
+	<a class="location-settings__read" href="#day-boundary"
+		>{$t.whatDoTheseMean}</a
 	>
 
-	<p class="location-settings__privacy">
-		Your settings and location are stored only in this browser and are never
-		sent anywhere.
-	</p>
+	<p class="location-settings__privacy">{$t.privacy}</p>
 </section>
 
 <style lang="scss">
@@ -220,6 +229,23 @@
 
 		&__read {
 			color: inherit;
+		}
+
+		&__language {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.5rem;
+			margin: 0.75rem 0 0;
+
+			select {
+				font: inherit;
+				color: inherit;
+				padding: 0.25rem 0.4rem;
+				border: 1px solid var(--line-color);
+				border-radius: 0.4rem;
+				background-color: var(--label-bg-color);
+			}
 		}
 
 		p {
