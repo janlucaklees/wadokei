@@ -6,6 +6,8 @@
 	import slugify from 'slugify';
 
 	import secondsToRadians from '../lib/secondsToRadians';
+	import { t } from '../lib/i18n';
+	import type { SolarTimeKey, ZodiacSign } from '../lib/i18n/messages';
 	import generateCircleSectionPath from '../lib/generateCircleSectionPath.js';
 
 	// Components
@@ -37,14 +39,14 @@
 	</path>
 
 	<SolarTime {angle} {radius}>
-		{period.solarTime}
+		{$t.solarTimes[period.solarTime as SolarTimeKey]}
 	</SolarTime>
 
 	<Zodiac
 		{angle}
 		{radius}
 		symbol={period.zodiacSymbol}
-		sign={period.zodiacSign}
+		sign={$t.zodiacSigns[period.zodiacSign as ZodiacSign]}
 	/>
 
 	<Numeral

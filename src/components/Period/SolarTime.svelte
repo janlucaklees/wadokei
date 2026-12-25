@@ -48,7 +48,7 @@
 <style lang="scss">
 	.solar-time {
 		font-size: 1.2em;
-		font-family: 'Pinyon Script', cursive;
+		font-family: 'Pinyon Script', 'Zen Antique Soft', cursive;
 		fill: var(--font-color);
 	}
 </style>

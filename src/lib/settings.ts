@@ -5,11 +5,13 @@ import {
 	isDayBoundary,
 	type DayBoundary,
 } from './dayBoundary';
+import { isLanguage, type Language } from './i18n/languages';
 import { isValidCoordinates, type StoredLocation } from './location';
 
 export type Settings = {
 	location: StoredLocation | null;
-	isTimeZoneNoticeDismissed: boolean;
+	// null: follow the browser's language.
+	language: Language | null;
 	dayBoundary: DayBoundary;
 };
 
@@ -17,7 +19,7 @@ const STORAGE_KEY = 'wadokei:settings';
 
 const defaultSettings: Settings = {
 	location: null,
-	isTimeZoneNoticeDismissed: false,
+	language: null,
 	dayBoundary: DEFAULT_DAY_BOUNDARY,
 };
 
@@ -43,7 +45,7 @@ function loadSettings(): Settings {
 		const parsed = JSON.parse(raw) as Record<string, unknown>;
 		return {
 			location: readStoredLocation(parsed.location),
-			isTimeZoneNoticeDismissed: parsed.isTimeZoneNoticeDismissed === true,
+			language: isLanguage(parsed.language) ? parsed.language : null,
 			dayBoundary: isDayBoundary(parsed.dayBoundary)
 				? parsed.dayBoundary
 				: DEFAULT_DAY_BOUNDARY,

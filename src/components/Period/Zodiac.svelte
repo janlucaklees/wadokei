@@ -96,7 +96,7 @@
 
 		&__sign {
 			font-size: 1em;
-			font-family: 'Pinyon Script', cursive;
+			font-family: 'Pinyon Script', 'Zen Antique Soft', cursive;
 			fill: var(--font-color);
 
 			transform: translateY(0.175em);

@@ -11,6 +11,7 @@
 		type ClockLocation,
 		type StoredLocation,
 	} from './lib/location';
+	import { language, t } from './lib/i18n';
 	import { settings } from './lib/settings';
 
 	let time = new Date();
@@ -22,8 +23,11 @@
 
 	$: location = ($settings.location ?? timeZoneLocation) as ClockLocation;
 
-	let isSettingsOpen =
-		$settings.location === null && !$settings.isTimeZoneNoticeDismissed;
+	let isSettingsOpen = false;
+
+	$: if (typeof document !== 'undefined') {
+		document.documentElement.lang = $language;
+	}
 
 	onMount(() => {
 		const interval = setInterval(() => {
@@ -43,15 +47,11 @@
 
 	function handleCloseSettings(): void {
 		isSettingsOpen = false;
-		settings.update((current) => ({
-			...current,
-			isTimeZoneNoticeDismissed: true,
-		}));
 	}
 </script>
 
 <main>
-	<section class="clock" aria-label="Clock">
+	<section class="clock" aria-label={$t.clockLabel}>
 		<div class="clock__face">
 			<Wadokei
 				{time}
@@ -60,7 +60,7 @@
 				dayBoundary={$settings.dayBoundary}
 			/>
 		</div>
-		<a class="clock__more" href="#about">About this clock ↓</a>
+		<a class="clock__more" href="#about">{$t.aboutLink}</a>
 	</section>
 
 	<About {time} latitude={location.latitude} longitude={location.longitude} />
@@ -75,21 +75,18 @@
 	/>
 {:else}
 	<button
-		class="location-button"
+		class="settings-button"
 		type="button"
-		aria-label="Settings"
-		title="Settings"
 		on:click={() => (isSettingsOpen = true)}
 	>
-		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+		<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 			<path
 				fill="currentColor"
-				d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+				fill-rule="evenodd"
+				d="M10.3 2h3.4l.5 2.6a7.8 7.8 0 0 1 1.9 1.1l2.5-.9 1.7 3-2 1.7a7.9 7.9 0 0 1 0 2.2l2 1.7-1.7 3-2.5-.9a7.8 7.8 0 0 1-1.9 1.1l-.5 2.6h-3.4l-.5-2.6a7.8 7.8 0 0 1-1.9-1.1l-2.5.9-1.7-3 2-1.7a7.9 7.9 0 0 1 0-2.2l-2-1.7 1.7-3 2.5.9a7.8 7.8 0 0 1 1.9-1.1L10.3 2ZM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"
 			/>
 		</svg>
-		{#if location.source === 'timezone'}
-			<span class="location-button__hint">Approximate</span>
-		{/if}
+		<span>{$t.settings}</span>
 	</button>
 {/if}
 
@@ -127,7 +124,7 @@
 		}
 	}
 
-	.location-button {
+	.settings-button {
 		position: fixed;
 		right: 1rem;
 		bottom: 1rem;
