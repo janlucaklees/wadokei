@@ -6,8 +6,12 @@
 	import { format } from 'date-fns';
 	import SunCalc from 'suncalc';
 
-	import { t } from '../../lib/i18n';
-	import type { SolarTimeKey, ZodiacSign } from '../../lib/i18n/messages';
+	import {
+		solarTimeLabel,
+		zodiacLabel,
+		type SolarTimeKey,
+		type ZodiacSign,
+	} from '../../lib/i18n';
 	import type { DayBoundary } from '../../lib/dayBoundary';
 	import getStartOfDay from '../../lib/getStartOfDay';
 	import {
@@ -153,7 +157,7 @@
 		/>
 		<text class="sora__solar">
 			<textPath href={`#sora-solar-${p.zodiacSign}`} startOffset="50%">
-				{$t.solarTimes[p.solarTime as SolarTimeKey]}
+				{solarTimeLabel[p.solarTime as SolarTimeKey]()}
 			</textPath>
 		</text>
 
@@ -164,7 +168,7 @@
 		/>
 		<text class="sora__sign">
 			<textPath href={`#sora-sign-${p.zodiacSign}`} startOffset="50%">
-				{$t.zodiacSigns[p.zodiacSign as ZodiacSign]}
+				{zodiacLabel[p.zodiacSign as ZodiacSign]()}
 			</textPath>
 		</text>
 		<text class="sora__numeral" x={nx} y={ny}>{p.japaneseNumeral}</text>

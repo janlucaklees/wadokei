@@ -1,4 +1,4 @@
-import type { GeolocationFailure } from './i18n/messages';
+import type { GeolocationFailure } from './i18n';
 import timezoneCoordinates from './timezoneCoordinates';
 
 export type Coordinates = { latitude: number; longitude: number };

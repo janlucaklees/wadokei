@@ -5,8 +5,12 @@
 	// of gold, dawn and dusk red lacquer.
 	import { format } from 'date-fns';
 
-	import { t } from '../../lib/i18n';
-	import type { SolarTimeKey, ZodiacSign } from '../../lib/i18n/messages';
+	import {
+		solarTimeLabel,
+		zodiacLabel,
+		type SolarTimeKey,
+		type ZodiacSign,
+	} from '../../lib/i18n';
 	import type { DayBoundary } from '../../lib/dayBoundary';
 	import {
 		annulus,
@@ -140,7 +144,7 @@
 
 			<text class="makie__solar">
 				<textPath href={`#makie-solar-${p.zodiacSign}`} startOffset="50%">
-					{$t.solarTimes[p.solarTime as SolarTimeKey]}
+					{solarTimeLabel[p.solarTime as SolarTimeKey]()}
 				</textPath>
 			</text>
 			<text class="makie__kanji">
@@ -150,7 +154,7 @@
 			</text>
 			<text class="makie__sign">
 				<textPath href={`#makie-sign-${p.zodiacSign}`} startOffset="50%">
-					{$t.zodiacSigns[p.zodiacSign as ZodiacSign]}
+					{zodiacLabel[p.zodiacSign as ZodiacSign]()}
 				</textPath>
 			</text>
 			<text class="makie__numeral">

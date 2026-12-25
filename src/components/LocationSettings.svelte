@@ -8,8 +8,7 @@
 		type ClockLocation,
 		type StoredLocation,
 	} from '../lib/location';
-	import { t } from '../lib/i18n';
-	import type { GeolocationFailure } from '../lib/i18n/messages';
+	import { geolocationMessage, m, type GeolocationFailure } from '../lib/i18n';
 	import DayBoundaryPicker from './DayBoundaryPicker.svelte';
 	import DesignPicker from './DesignPicker.svelte';
 
@@ -21,7 +20,6 @@
 		close: void;
 	}>();
 
-	// Errors are kept as keys, so they follow a change of language.
 	let isLocating = false;
 	let browserError: GeolocationFailure | null = null;
 	let manualError: 'bothCoordinatesNeeded' | 'coordinatesOutOfRange' | null =
@@ -75,34 +73,42 @@
 
 <section class="location-settings" aria-labelledby="location-settings-title">
 	<header class="location-settings__header">
-		<h2 id="location-settings-title">{$t.settings}</h2>
+		<h2 id="location-settings-title">{m.settings()}</h2>
 		<button
 			class="location-settings__close"
 			type="button"
-			aria-label={$t.close}
+			aria-label={m.close()}
 			on:click={() => dispatch('close')}>×</button
 		>
 	</header>
 
 	<DesignPicker />
 
-	<h3>{$t.location}</h3>
+	<h3>{m.location()}</h3>
 	{#if location.source === 'timezone'}
 		{#if hasCity}
 			<p>
-				{$t.timeZoneApproximate.before}<strong>{location.timeZone}</strong>{$t
-					.timeZoneApproximate.after}
+				{m.timeZoneApproximate_before()}<strong>{location.timeZone}</strong
+				>{m.timeZoneApproximate_after()}
 			</p>
 		{:else}
 			<p>
-				{$t.timeZoneEquator.before}<strong>{location.timeZone}</strong>{$t
-					.timeZoneEquator.after}
+				{m.timeZoneEquator_before()}<strong>{location.timeZone}</strong
+				>{m.timeZoneEquator_after()}
 			</p>
 		{/if}
-		<p>{$t.forExactClock}</p>
+		<p>{m.forExactClock()}</p>
 	{:else}
 		{@const framed =
-			location.source === 'browser' ? $t.browserLocation : $t.manualLocation}
+			location.source === 'browser'
+				? {
+						before: m.browserLocation_before(),
+						after: m.browserLocation_after(),
+					}
+				: {
+						before: m.manualLocation_before(),
+						after: m.manualLocation_after(),
+					}}
 		<p>
 			{framed.before}<strong
 				>{formatCoordinate(location.latitude)}, {formatCoordinate(
@@ -119,14 +125,14 @@
 		on:click={handleUseBrowserLocation}
 	>
 		{isLocating
-			? $t.locating
+			? m.locating()
 			: location.source === 'browser'
-				? $t.updateMyLocation
-				: $t.useMyLocation}
+				? m.updateMyLocation()
+				: m.useMyLocation()}
 	</button>
 	{#if browserError}
 		<p class="location-settings__error" role="alert">
-			{$t.geolocation[browserError]}
+			{geolocationMessage[browserError]()}
 		</p>
 	{/if}
 
@@ -135,31 +141,31 @@
 		on:submit|preventDefault={handleSaveManualCoordinates}
 	>
 		<fieldset>
-			<legend>{$t.enterCoordinates}</legend>
+			<legend>{m.enterCoordinates()}</legend>
 			<label>
-				{$t.latitude}
+				{m.latitude()}
 				<input
 					name="latitude"
 					inputmode="decimal"
 					autocomplete="off"
-					placeholder={$t.latitudeExample}
+					placeholder={m.latitudeExample()}
 					bind:value={latitudeInput}
 				/>
 			</label>
 			<label>
-				{$t.longitude}
+				{m.longitude()}
 				<input
 					name="longitude"
 					inputmode="decimal"
 					autocomplete="off"
-					placeholder={$t.longitudeExample}
+					placeholder={m.longitudeExample()}
 					bind:value={longitudeInput}
 				/>
 			</label>
-			<button type="submit">{$t.saveCoordinates}</button>
+			<button type="submit">{m.saveCoordinates()}</button>
 		</fieldset>
 		{#if manualError}
-			<p class="location-settings__error" role="alert">{$t[manualError]}</p>
+			<p class="location-settings__error" role="alert">{m[manualError]()}</p>
 		{/if}
 	</form>
 
@@ -169,16 +175,16 @@
 			type="button"
 			on:click={() => dispatch('reset')}
 		>
-			{$t.forgetLocation}
+			{m.forgetLocation()}
 		</button>
 	{/if}
 
 	<DayBoundaryPicker name="day-boundary-settings" />
 	<a class="location-settings__read" href="#day-boundary"
-		>{$t.whatDoTheseMean}</a
+		>{m.whatDoTheseMean()}</a
 	>
 
-	<p class="location-settings__privacy">{$t.privacy}</p>
+	<p class="location-settings__privacy">{m.privacy()}</p>
 </section>
 
 <style lang="scss">

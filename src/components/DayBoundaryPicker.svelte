@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { DAY_BOUNDARIES, type DayBoundary } from '../lib/dayBoundary';
-	import { t } from '../lib/i18n';
+	import { dayBoundaryText, m } from '../lib/i18n';
 	import { settings } from '../lib/settings';
 
 	// Radio groups need a name that is unique on the page; the picker appears
@@ -13,7 +13,7 @@
 </script>
 
 <fieldset class="day-boundary-picker">
-	<legend>{$t.dayBoundaryLegend}</legend>
+	<legend>{m.dayBoundaryLegend()}</legend>
 	{#each DAY_BOUNDARIES as boundary (boundary)}
 		<label class="day-boundary-picker__option">
 			<input
@@ -25,10 +25,10 @@
 			/>
 			<span>
 				<span class="day-boundary-picker__title"
-					>{$t.dayBoundaries[boundary].title}</span
+					>{dayBoundaryText[boundary].title()}</span
 				>
 				<span class="day-boundary-picker__detail"
-					>{$t.dayBoundaries[boundary].detail}</span
+					>{dayBoundaryText[boundary].detail()}</span
 				>
 			</span>
 		</label>

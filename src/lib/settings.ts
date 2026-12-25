@@ -5,7 +5,7 @@ import {
 	isDayBoundary,
 	type DayBoundary,
 } from './dayBoundary';
-import { isLanguage, type Language } from './i18n/languages';
+import { isLocale, type Locale } from '../paraglide/runtime.js';
 import {
 	DEFAULT_DESIGN,
 	isDesign,
@@ -17,8 +17,8 @@ import { isValidCoordinates, type StoredLocation } from './location';
 
 export type Settings = {
 	location: StoredLocation | null;
-	// null: follow the browser's language.
-	language: Language | null;
+	// Set only by the language switcher; null follows the browser's language.
+	language: Locale | null;
 	dayBoundary: DayBoundary;
 	design: Design;
 	// null: follow the system's light or dark mode.
@@ -57,7 +57,7 @@ function loadSettings(): Settings {
 		const parsed = JSON.parse(raw) as Record<string, unknown>;
 		return {
 			location: readStoredLocation(parsed.location),
-			language: isLanguage(parsed.language) ? parsed.language : null,
+			language: isLocale(parsed.language) ? parsed.language : null,
 			dayBoundary: isDayBoundary(parsed.dayBoundary)
 				? parsed.dayBoundary
 				: DEFAULT_DAY_BOUNDARY,

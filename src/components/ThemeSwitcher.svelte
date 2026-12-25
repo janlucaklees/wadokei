@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 
 	import { THEMES, type Theme } from '../lib/appearance';
-	import { t } from '../lib/i18n';
+	import { m, themeLabel } from '../lib/i18n';
 	import { settings } from '../lib/settings';
 
 	// Without a stored choice the page follows the system; the switch shows
@@ -25,12 +25,12 @@
 	}
 </script>
 
-<nav class="theme-switcher" aria-label={$t.theme}>
+<nav class="theme-switcher" aria-label={m.theme()}>
 	{#each THEMES as theme (theme)}
 		<button
 			type="button"
-			aria-label={$t.themes[theme]}
-			title={$t.themes[theme]}
+			aria-label={themeLabel[theme]()}
+			title={themeLabel[theme]()}
 			aria-pressed={current === theme}
 			on:click={() => choose(theme)}
 		>

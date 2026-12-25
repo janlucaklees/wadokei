@@ -4,8 +4,12 @@
 	// periods are parted by brush strokes, the bell strikes are dots.
 	import { format } from 'date-fns';
 
-	import { t } from '../../lib/i18n';
-	import type { SolarTimeKey, ZodiacSign } from '../../lib/i18n/messages';
+	import {
+		solarTimeLabel,
+		zodiacLabel,
+		type SolarTimeKey,
+		type ZodiacSign,
+	} from '../../lib/i18n';
 	import type { DayBoundary } from '../../lib/dayBoundary';
 	import getStartOfDay from '../../lib/getStartOfDay';
 	import {
@@ -233,7 +237,7 @@
 		/>
 		<text class="sumi__solar">
 			<textPath href={`#sumi-solar-${p.zodiacSign}`} startOffset="50%">
-				{$t.solarTimes[p.solarTime as SolarTimeKey]}
+				{solarTimeLabel[p.solarTime as SolarTimeKey]()}
 			</textPath>
 		</text>
 
@@ -241,7 +245,7 @@
 			>{p.zodiacSymbol}</text
 		>
 		<text class="sumi__sign" x={sx} y={sy}>
-			{$t.zodiacSigns[p.zodiacSign as ZodiacSign]}
+			{zodiacLabel[p.zodiacSign as ZodiacSign]()}
 		</text>
 		<text class="sumi__numeral" x={nx} y={ny} filter="url(#sumi-ink)"
 			>{p.japaneseNumeral}</text

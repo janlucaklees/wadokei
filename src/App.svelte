@@ -16,7 +16,7 @@
 		type ClockLocation,
 		type StoredLocation,
 	} from './lib/location';
-	import { language, t } from './lib/i18n';
+	import { m } from './lib/i18n';
 	import { settings } from './lib/settings';
 
 	let time = new Date();
@@ -42,10 +42,6 @@
 		else delete root.dataset.theme;
 	}
 
-	$: if (typeof document !== 'undefined') {
-		document.documentElement.lang = $language;
-	}
-
 	onMount(() => {
 		const interval = setInterval(() => {
 			time = new Date();
@@ -68,7 +64,7 @@
 </script>
 
 <main>
-	<section class="clock" aria-label={$t.clockLabel}>
+	<section class="clock" aria-label={m.clockLabel()}>
 		<div class="clock__controls">
 			<ThemeSwitcher />
 			<LanguageSwitcher />
@@ -91,7 +87,7 @@
 				/>
 			{/if}
 		</div>
-		<a class="clock__more" href="#about">{$t.aboutLink}</a>
+		<a class="clock__more" href="#about">{m.aboutLink()}</a>
 	</section>
 
 	<About {time} latitude={location.latitude} longitude={location.longitude} />
@@ -117,7 +113,7 @@
 				d="M10.3 2h3.4l.5 2.6a7.8 7.8 0 0 1 1.9 1.1l2.5-.9 1.7 3-2 1.7a7.9 7.9 0 0 1 0 2.2l2 1.7-1.7 3-2.5-.9a7.8 7.8 0 0 1-1.9 1.1l-.5 2.6h-3.4l-.5-2.6a7.8 7.8 0 0 1-1.9-1.1l-2.5.9-1.7-3 2-1.7a7.9 7.9 0 0 1 0-2.2l-2-1.7 1.7-3 2.5.9a7.8 7.8 0 0 1 1.9-1.1L10.3 2ZM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"
 			/>
 		</svg>
-		<span>{$t.settings}</span>
+		<span>{m.settings()}</span>
 	</button>
 {/if}
 

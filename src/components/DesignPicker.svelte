@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { DESIGNS, type Design } from '../lib/appearance';
-	import { t } from '../lib/i18n';
+	import { designText, m } from '../lib/i18n';
 	import { settings } from '../lib/settings';
 
 	function choose(design: Design): void {
@@ -9,7 +9,7 @@
 </script>
 
 <fieldset class="design-picker">
-	<legend>{$t.clockFace}</legend>
+	<legend>{m.clockFace()}</legend>
 	{#each DESIGNS as design (design)}
 		<label class="design-picker__option">
 			<input
@@ -20,8 +20,8 @@
 				on:change={() => choose(design)}
 			/>
 			<span>
-				<span class="design-picker__title">{$t.designs[design].title}</span>
-				<span class="design-picker__detail">{$t.designs[design].detail}</span>
+				<span class="design-picker__title">{designText[design].title()}</span>
+				<span class="design-picker__detail">{designText[design].detail()}</span>
 			</span>
 		</label>
 	{/each}

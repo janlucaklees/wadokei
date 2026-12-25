@@ -1,19 +1,28 @@
 <script lang="ts">
-	import { LANGUAGES, language, t, type Language } from '../lib/i18n';
-	import { settings } from '../lib/settings';
+	import {
+		chooseLocale,
+		getLocale,
+		LOCALE_SHORT,
+		locales,
+		m,
+		type Locale,
+	} from '../lib/i18n';
 
-	function choose(code: Language): void {
-		settings.update((current) => ({ ...current, language: code }));
+	const current = getLocale();
+
+	// Stores the choice and reloads the page in the new language.
+	function choose(locale: Locale): void {
+		if (locale !== current) chooseLocale(locale);
 	}
 </script>
 
-<nav class="language-switcher" aria-label={$t.language}>
-	{#each LANGUAGES as option (option.code)}
+<nav class="language-switcher" aria-label={m.language()}>
+	{#each locales as locale (locale)}
 		<button
 			type="button"
-			lang={option.code}
-			aria-pressed={$language === option.code}
-			on:click={() => choose(option.code)}>{option.short}</button
+			lang={locale}
+			aria-pressed={current === locale}
+			on:click={() => choose(locale)}>{LOCALE_SHORT[locale]}</button
 		>
 	{/each}
 </nav>

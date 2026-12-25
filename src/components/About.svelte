@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getDayBorders } from '../lib/dayBoundary';
-	import { language, t } from '../lib/i18n';
+	import { getLocale } from '../lib/i18n';
 	import AboutDe from './about/AboutDe.svelte';
 	import AboutEn from './about/AboutEn.svelte';
 	import AboutJa from './about/AboutJa.svelte';
@@ -11,6 +11,8 @@
 	export let longitude: number;
 
 	const articles = { en: AboutEn, de: AboutDe, ja: AboutJa };
+	// Switching the language reloads the page, so the locale is fixed here.
+	const locale = getLocale();
 
 	// Recompute once a minute, not on every clock tick.
 	$: minute = Math.floor(time.getTime() / 60_000);
@@ -20,7 +22,7 @@
 		longitude,
 		'sun-depression',
 	);
-	$: today = toFigures(borders, $t.locale);
+	$: today = toFigures(borders, locale);
 
 	function toFigures(
 		b: ReturnType<typeof getDayBorders>,
@@ -42,8 +44,8 @@
 	}
 </script>
 
-<article class="about" lang={$language}>
-	<svelte:component this={articles[$language]} {today} />
+<article class="about">
+	<svelte:component this={articles[locale]} {today} />
 </article>
 
 <style lang="scss">
