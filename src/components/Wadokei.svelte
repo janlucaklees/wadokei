@@ -9,14 +9,15 @@
 
 	// Imports
 	import { addDays } from 'date-fns';
-	import SunCalc from 'suncalc';
 
 	import getTimedPeriods from '../lib/getTimedPeriods.js';
+	import { getDayBorders, type DayBoundary } from '../lib/dayBoundary';
 
 	// Props
 	export let time: Date;
 	export let latitude: number;
 	export let longitude: number;
+	export let dayBoundary: DayBoundary;
 
 	export const radius: number = 1200;
 
@@ -109,11 +110,9 @@
 		} as Period,
 	];
 
-	$: sunEvents = SunCalc.getTimes(time, latitude, longitude);
-	$: sunrise = sunEvents.sunrise;
-	$: sunset = sunEvents.sunset;
-	// $: sunrise = set( new Date(), { hours: 6, minutes: 0, seconds: 0, milliseconds: 0 });
-	// $: sunset  = set( new Date(), { hours: 18, minutes: 0, seconds: 0, milliseconds: 0 });
+	// The dial maps exactly 24 hours to one turn, so the night ends at today's
+	// dawn plus one day; tomorrow's real dawn would leave a gap or an overlap.
+	$: today = getDayBorders(time, latitude, longitude, dayBoundary);
 </script>
 
 <svg
@@ -123,11 +122,11 @@
 	height="800"
 	viewBox="-1510 -1510 3020 3020"
 >
-	{#each getTimedPeriods(dayPeriods, sunrise, sunset) as period (period.period.zodiacSign)}
+	{#each getTimedPeriods(dayPeriods, today.dawn, today.dusk) as period (period.period.zodiacSign)}
 		<SvgPeriod timedPeriod={period} {radius} />
 	{/each}
 
-	{#each getTimedPeriods(nightPeriods, sunset, addDays(sunrise, 1)) as period (period.period.zodiacSign)}
+	{#each getTimedPeriods(nightPeriods, today.dusk, addDays(today.dawn, 1)) as period (period.period.zodiacSign)}
 		<SvgPeriod timedPeriod={period} {radius} />
 	{/each}
 

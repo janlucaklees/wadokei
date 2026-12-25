@@ -1,8 +1,10 @@
 # Architecture
 
-The core data flow: `App.svelte` holds the live clock tick and the location (see below) → passes `time`, `latitude`, `longitude` to `Wadokei.svelte` → computes solar events via `suncalc` → calls `getTimedPeriods()` to convert the 6 day periods and 6 night periods into `TimedPeriod` objects with absolute start offsets and durations in seconds from midnight.
+The core data flow: `App.svelte` holds the live clock tick and the location (see below) → passes `time`, `latitude`, `longitude` and the chosen day boundary to `Wadokei.svelte` → gets dawn and dusk from `getDayBorders` in `src/lib/dayBoundary.ts` → calls `getTimedPeriods()` to convert the 6 day periods and 6 night periods into `TimedPeriod` objects with absolute start offsets and durations in seconds from midnight.
 
 **Location:** `src/lib/location.ts` models where the coordinates come from as a union (`timezone` | `browser` | `manual`). Without a stored choice, the clock uses the principal city of the browser's IANA time zone, looked up in the generated `src/lib/timezoneCoordinates.ts` (regenerate with `mise run generate:timezones`). `LocationSettings.svelte` lets the user share the browser location or enter coordinates. All settings persist in `localStorage` under `wadokei:settings` via the store in `src/lib/settings.ts`; nothing leaves the browser.
+
+**Day boundary:** where day and night begin (ake-mutsu and kure-mutsu) follows one of three rules, chosen in the settings panel or in the article under the clock and stored with the other settings: the sun 7°21′40″ below the horizon (default, the Kansei calendar of 1798), 36 minutes before sunrise and after sunset (the older almanacs), or sunrise and sunset. When the sun never sinks to 7°21′40″ (summer nights north of about 59°) the 36 minutes are used. The history and sources are in `docs/research/wadokei-day-boundary/FINDINGS.md`; `About.svelte` retells them for visitors.
 
 **Key coordinate system:** The SVG uses a polar layout centered at `(0,0)` with `viewBox="-1510 -1510 3020 3020"`. 12 o'clock is up (negative Y). All angles are in radians, computed from seconds-since-midnight via `secondsToRadians` (maps 86400 s → 2π). Period slices are rendered by `generateCircleSectionPath`, which produces SVG arc path fragments for a wedge of a given angular width.
 
