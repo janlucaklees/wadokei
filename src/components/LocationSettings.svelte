@@ -31,6 +31,7 @@
 	async function handleUseBrowserLocation(): Promise<void> {
 		isLocating = true;
 		browserError = '';
+		manualError = '';
 		try {
 			const coordinates = await requestBrowserCoordinates();
 			latitudeInput = formatCoordinate(coordinates.latitude);
@@ -57,6 +58,7 @@
 		}
 
 		manualError = '';
+		browserError = '';
 		dispatch('choose', { source: 'manual', latitude, longitude });
 	}
 </script>
