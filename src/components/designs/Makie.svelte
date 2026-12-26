@@ -58,18 +58,27 @@
 
 <svg class="makie" viewBox="-1510 -1510 3020 3020" role="img">
 	<defs>
-		<pattern
-			id="makie-waves"
-			width="120"
-			height="60"
-			patternUnits="userSpaceOnUse"
-		>
-			{#each waveCentres as [cx, cy], index (index)}
-				{#each waveRings as r (r)}
-					<circle class="makie__wave" {cx} {cy} {r} />
-				{/each}
-			{/each}
-		</pattern>
+		<!-- One wave pattern per night field, turned so that its waves rise
+		     towards the rim along the field's middle radius. A single
+		     pattern for the whole dial would face a different way in every
+		     field. -->
+		{#each periods as face (face.period.zodiacSign)}
+			{#if !face.isDay}
+				<pattern
+					id={`makie-waves-${face.period.zodiacSign}`}
+					width="120"
+					height="60"
+					patternUnits="userSpaceOnUse"
+					patternTransform={`rotate(${(face.mid * 180) / Math.PI})`}
+				>
+					{#each waveCentres as [cx, cy], index (index)}
+						{#each waveRings as r (r)}
+							<circle class="makie__wave" {cx} {cy} {r} />
+						{/each}
+					{/each}
+				</pattern>
+			{/if}
+		{/each}
 		<pattern
 			id="makie-dust"
 			width="220"
@@ -96,7 +105,9 @@
 			{#if !edge}
 				<path
 					d={annulus(face.start, face.end, INNER, OUTER)}
-					fill={face.isDay ? 'url(#makie-dust)' : 'url(#makie-waves)'}
+					fill={face.isDay
+						? 'url(#makie-dust)'
+						: `url(#makie-waves-${p.zodiacSign})`}
 					class={face.isDay ? 'makie__dust' : 'makie__waves'}
 				/>
 			{/if}
